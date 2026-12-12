@@ -34,7 +34,6 @@ yarn-error.log*
 .env*
 
 # vercel
-.vercel
 
 # typescript
 *.tsbuildinfo
@@ -45,3 +44,5 @@ next-env.d.ts
 /test-results/
 /playwright-report/
 /blob-report/
+
+.vercel
