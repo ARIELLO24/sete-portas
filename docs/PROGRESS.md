@@ -19,7 +19,7 @@ _Última atualização: 2026-12-12_
 - Novos universos: `src/scenarios/clara.ts` e `src/scenarios/lumens.ts` (5 finais cada). Total: 5 universos, 23 finais.
 - Novo design: `src/components/atmosphere/backdrop.tsx`, `src/features/home/hero-backdrops.tsx`, `src/features/game/components/chapter-card.tsx`; páginas de início, novo jogo, jogo e resumo redesenhadas.
 - Verificações após a mudança: lint ✅, typecheck ✅, `npm test` ✅ 96 testes, build ✅, Playwright ✅ 22 passaram / 2 pulados por projeto. Capturas refeitas em `docs/screenshots` (inclui hero, cartela de capítulo e os novos universos), sem erros de console.
-- **Produção ainda está na versão anterior**: novo deploy aguarda autorização.
+- Publicado em produção (autorizado em 2026-12-12): https://storyforge-livid-zeta.vercel.app — rotas dos novos universos respondem 200 e o fluxo completo roda sem erros de console.
 
 ## Verificações executadas (2026-12-12, Windows 11, Node 22.17.1)
 
