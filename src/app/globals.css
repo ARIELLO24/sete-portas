@@ -36,6 +36,7 @@
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
   --font-serif: var(--font-literata), Georgia, "Times New Roman", serif;
+  --font-display: var(--font-cormorant), var(--font-literata), Georgia, serif;
 }
 
 html {
@@ -108,4 +109,118 @@ body {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* ------------------------------------------------------------------ */
+/* Atmosferas (fundos ilustrados)                                      */
+/* ------------------------------------------------------------------ */
+
+.sf-beam {
+  animation: sf-beam 9s ease-in-out infinite alternate;
+}
+@keyframes sf-beam {
+  from { transform: rotate(-14deg); }
+  to { transform: rotate(16deg); }
+}
+
+.sf-pulse {
+  animation: sf-pulse 4s ease-in-out infinite;
+}
+@keyframes sf-pulse {
+  0%, 100% { opacity: 0.75; }
+  50% { opacity: 1; }
+}
+
+.sf-drift {
+  animation: sf-drift 26s ease-in-out infinite alternate;
+}
+.sf-drift-slow {
+  animation: sf-drift 40s ease-in-out infinite alternate-reverse;
+}
+@keyframes sf-drift {
+  from { transform: translateX(-90px); }
+  to { transform: translateX(90px); }
+}
+
+.sf-twinkle {
+  animation: sf-twinkle 5s ease-in-out infinite;
+}
+@keyframes sf-twinkle {
+  0%, 100% { opacity: 0.2; }
+  50% { opacity: 0.95; }
+}
+
+.sf-bands {
+  animation: sf-bands 60s linear infinite alternate;
+}
+@keyframes sf-bands {
+  from { transform: translateX(-40px); }
+  to { transform: translateX(40px); }
+}
+
+.sf-orbit {
+  animation: sf-orbit 30s ease-in-out infinite alternate;
+}
+@keyframes sf-orbit {
+  from { transform: translate(-30px, 10px) rotate(-6deg); }
+  to { transform: translate(40px, -14px) rotate(5deg); }
+}
+
+.sf-rise {
+  animation: sf-rise 9s linear infinite;
+  opacity: 0;
+}
+@keyframes sf-rise {
+  0% { transform: translateY(0); opacity: 0; }
+  15% { opacity: 0.9; }
+  100% { transform: translateY(-320px) translateX(40px); opacity: 0; }
+}
+
+.sf-flicker {
+  animation: sf-flicker 7s steps(1) infinite;
+}
+@keyframes sf-flicker {
+  0%, 100% { opacity: 0.55; }
+  48% { opacity: 0.1; }
+  52% { opacity: 0.55; }
+  80% { opacity: 0.2; }
+}
+
+.sf-float {
+  animation: sf-float 8s ease-in-out infinite alternate;
+}
+@keyframes sf-float {
+  from { transform: translate(0, 0); opacity: 0.55; }
+  to { transform: translate(18px, -28px); opacity: 1; }
+}
+
+.sf-rain {
+  background-image: repeating-linear-gradient(
+    105deg,
+    rgb(170 190 220 / 0.09) 0 1px,
+    transparent 1px 11px
+  );
+  background-size: 220px 220px;
+  animation: sf-rain 0.9s linear infinite;
+  mix-blend-mode: screen;
+}
+@keyframes sf-rain {
+  from { background-position: 0 0; }
+  to { background-position: -60px 220px; }
+}
+
+/* Vinheta cinematográfica para textos sobre ilustração */
+.cine-fade-b {
+  background: linear-gradient(to bottom, transparent 0%, color-mix(in oklab, var(--bg) 55%, transparent) 55%, var(--bg) 100%);
+}
+.cine-fade-l {
+  background: linear-gradient(to right, var(--bg) 0%, color-mix(in oklab, var(--bg) 85%, transparent) 38%, transparent 75%);
+}
+.film-grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.06;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
 }

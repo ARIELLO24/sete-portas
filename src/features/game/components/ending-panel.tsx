@@ -20,7 +20,7 @@ export function EndingPanel({ state, scenario }: { state: GameState; scenario: S
       className="mt-14 border-t border-accent/60 pt-10"
     >
       <p className="font-mono text-xs uppercase tracking-[0.18em] text-accent">{ENDING_KIND_LABEL[ending.kind]}</p>
-      <h2 id="titulo-final" className="mt-3 font-serif text-4xl leading-tight tracking-tight sm:text-5xl">
+      <h2 id="titulo-final" className="mt-3 font-display text-5xl font-medium leading-none tracking-tight sm:text-6xl">
         {ending.title}
       </h2>
       <p className="mt-6 font-serif text-[1.15rem] italic leading-[1.75] text-text/90">{ending.epilogue}</p>

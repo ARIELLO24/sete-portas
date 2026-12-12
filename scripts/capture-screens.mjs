@@ -24,6 +24,8 @@ for (const vp of viewports) {
 
   await page.goto(base);
   await page.waitForLoadState("networkidle");
+  await page.waitForTimeout(800);
+  await page.screenshot({ path: `${out}/hero-${vp.name}.png` });
   await page.screenshot({ path: `${out}/home-${vp.name}.png`, fullPage: true });
 
   await page.goto(`${base}/aventuras/nevoeiro`);
@@ -33,6 +35,9 @@ for (const vp of viewports) {
   await page.getByRole("button", { name: "Começar aventura" }).click();
   await page.waitForURL(/\/jogo\//);
   await page.getByRole("heading", { level: 2, name: "A última balsa" }).waitFor();
+  await page.waitForTimeout(1200);
+  await page.screenshot({ path: `${out}/capitulo-${vp.name}.png` });
+  await page.getByRole("status").filter({ hasText: /^Capítulo/ }).waitFor({ state: "detached", timeout: 8000 });
 
   const choose = async (label) => {
     await page.getByRole("button", { name: label }).click();

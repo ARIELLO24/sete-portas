@@ -24,6 +24,11 @@ const PATH_TO_RECUA = [
 const label = (id: string) => nevoeiro.storylets.find((s) => s.id === id)!.label;
 const titleOf = (id: string) => nevoeiro.storylets.find((s) => s.id === id)!.title;
 
+/** Espera a cartela de capítulo (se houver) sumir. */
+async function waitChapterCard(page: Page) {
+  await expect(page.getByRole("status").filter({ hasText: /^Capítulo/ })).toHaveCount(0, { timeout: 8000 });
+}
+
 async function startAdventure(page: Page, name = "Iara") {
   await page.goto("/");
   await page.getByRole("link", { name: "O Nevoeiro de Porto Lume" }).click();
@@ -32,12 +37,14 @@ async function startAdventure(page: Page, name = "Iara") {
   await page.getByRole("button", { name: "Começar aventura" }).click();
   await expect(page).toHaveURL(/\/jogo\/[a-z0-9-]+$/);
   await expect(page.getByRole("heading", { level: 2, name: "A última balsa" })).toBeVisible();
+  await waitChapterCard(page);
 }
 
 async function choose(page: Page, id: string) {
   await page.getByRole("button", { name: label(id) }).click();
   await expect(page.getByRole("heading", { level: 2, name: titleOf(id) }).last()).toBeVisible();
   await expect(page.getByText("O narrador está escrevendo…")).toHaveCount(0);
+  await waitChapterCard(page);
 }
 
 test("aventura completa: escolhas, ação livre, salvar, recarregar e concluir", async ({ page }) => {
@@ -59,6 +66,7 @@ test("aventura completa: escolhas, ação livre, salvar, recarregar e concluir",
   const turnLabel = await page.locator("header").getByText(/Capítulo \d/).textContent();
   await page.reload();
   await expect(page.getByRole("heading", { level: 2, name: titleOf("arquivo_registros") })).toBeVisible();
+  await waitChapterCard(page);
   await expect(page.locator("header").getByText(/Capítulo \d/)).toHaveText(turnLabel!);
 
   for (const id of PATH_TO_RECUA.slice(7)) await choose(page, id);
@@ -152,5 +160,21 @@ for (const path of ["/", "/aventuras/pedralva", "/jogo/inexistente-0001"]) {
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
     expect(overflow).toBeLessThanOrEqual(0);
     await context.close();
+  });
+}
+
+for (const [title, firstScene] of [
+  ["Sete Dias Sem Clara", "O estúdio vazio"],
+  ["A Migração dos Lumens", "A caravana parada"],
+] as const) {
+  test(`novo universo jogável: ${title}`, async ({ page }) => {
+    await page.goto("/");
+    await page.getByRole("link", { name: title }).click();
+    await page.getByLabel("Nome").fill("Rui");
+    await page.getByRole("button", { name: "Começar aventura" }).click();
+    await expect(page.getByRole("heading", { level: 2, name: firstScene })).toBeVisible();
+    await waitChapterCard(page);
+    await page.getByRole("list").getByRole("button").first().click();
+    await expect(page.locator("header").getByText(/Turno 1/)).toBeAttached();
   });
 }

@@ -2,12 +2,15 @@
 
 import Link from "next/link";
 import { useParams } from "next/navigation";
-import { useState } from "react";
+import { AnimatePresence } from "motion/react";
+import { useCallback, useState } from "react";
+import { Backdrop } from "@/components/atmosphere/backdrop";
 import { Wordmark } from "@/components/layout/site-header";
 import { buttonClasses } from "@/components/ui/button";
 import { getScenario } from "@/scenarios";
 import { useStoragePersistent } from "../runtime";
 import { useGame } from "../use-game";
+import { ChapterCard } from "./chapter-card";
 import { EndingPanel } from "./ending-panel";
 import { PANEL_TABS, SidePanel, type PanelTab } from "./side-panel";
 import { StoryLog } from "./story-log";
@@ -24,6 +27,13 @@ export function GameScreen() {
   const [panelTab, setPanelTab] = useState<PanelTab>("diario");
   const [panelOpen, setPanelOpen] = useState(true);
   const persistent = useStoragePersistent();
+  // Último capítulo cuja cartela já foi exibida. Partida nova: mostra o capítulo 1.
+  const [seenChapter, setSeenChapter] = useState<number | null>(null);
+  if (game.state && seenChapter === null) {
+    setSeenChapter(game.state.turn === 0 ? 0 : game.state.chapter);
+  }
+  const currentChapter = game.state?.chapter ?? 0;
+  const dismissCard = useCallback(() => setSeenChapter(currentChapter), [currentChapter]);
 
   if (game.status === "loading") return <GameSkeleton />;
 
@@ -33,9 +43,30 @@ export function GameScreen() {
 
   const chapter = scenario.chapters.find((c) => c.number === state.chapter);
   const thinking = game.status === "thinking";
+  const showCard = seenChapter !== null && state.chapter > seenChapter && !state.ending;
 
   return (
-    <div className="atmosphere flex min-h-dvh flex-col" style={{ "--accent": scenario.accent } as React.CSSProperties}>
+    <div className="relative isolate flex min-h-dvh flex-col" style={{ "--accent": scenario.accent } as React.CSSProperties}>
+      <div
+        aria-hidden
+        className={`pointer-events-none fixed inset-x-0 top-0 -z-10 h-[75vh] transition-opacity duration-1000 ${state.ending ? "opacity-70" : "opacity-40"}`}
+      >
+        <Backdrop scenarioId={scenario.id} />
+        <div className="cine-fade-b absolute inset-0" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_40%,transparent,rgb(10_10_11/0.6))]" />
+      </div>
+      <AnimatePresence>
+        {showCard && (
+          <ChapterCard
+            key={state.chapter}
+            scenarioId={scenario.id}
+            scenarioTitle={scenario.title}
+            chapter={state.chapter}
+            title={chapter?.title ?? ""}
+            onDone={dismissCard}
+          />
+        )}
+      </AnimatePresence>
       <header className="sticky top-0 z-20 border-b border-line/80 bg-bg/90 backdrop-blur-sm">
         <div className="mx-auto flex h-14 max-w-7xl items-center gap-4 px-4 sm:px-6">
           <Wordmark className="shrink-0" />

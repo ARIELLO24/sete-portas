@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import { useState } from "react";
+import { Backdrop } from "@/components/atmosphere/backdrop";
 import { Wordmark } from "@/components/layout/site-header";
 import { buttonClasses, Button } from "@/components/ui/button";
 import { ConfirmDialog } from "@/components/ui/confirm-dialog";
@@ -71,7 +72,11 @@ export function SummaryScreen() {
   if (ending) found.add(ending.id);
 
   return (
-    <div className="atmosphere flex min-h-dvh flex-col" style={{ "--accent": scenario.accent } as React.CSSProperties}>
+    <div className="relative isolate flex min-h-dvh flex-col" style={{ "--accent": scenario.accent } as React.CSSProperties}>
+      <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[80vh] overflow-hidden">
+        <Backdrop scenarioId={scenario.id} className="opacity-60" />
+        <div className="cine-fade-b absolute inset-0" />
+      </div>
       <header className="mx-auto flex h-16 w-full max-w-5xl items-center justify-between px-5 sm:px-8">
         <Wordmark />
         <Link href="/#partidas" className="text-sm text-muted transition-colors hover:text-text">
@@ -84,7 +89,7 @@ export function SummaryScreen() {
         </p>
         {ending ? (
           <>
-            <h1 className="mt-4 font-serif text-4xl leading-tight tracking-tight text-balance sm:text-6xl">{ending.title}</h1>
+            <h1 className="mt-4 font-display text-5xl font-medium leading-[0.95] tracking-tight text-balance sm:text-8xl">{ending.title}</h1>
             <p className="mt-2 font-mono text-sm text-muted">
               {ENDING_KIND_LABEL[ending.kind]} · {state.player.name}
             </p>
@@ -115,7 +120,7 @@ export function SummaryScreen() {
 
         <div className="mt-16 grid gap-14 md:grid-cols-2">
           <section aria-labelledby="titulo-decisoes">
-            <h2 id="titulo-decisoes" className="font-serif text-2xl">
+            <h2 id="titulo-decisoes" className="font-display text-3xl font-medium">
               Decisões que marcaram a história
             </h2>
             {decisions.length === 0 ? (
@@ -130,7 +135,7 @@ export function SummaryScreen() {
               </ol>
             )}
 
-            <h2 className="mt-12 font-serif text-2xl">Marcos desta jornada</h2>
+            <h2 className="mt-12 font-display text-3xl font-medium">Marcos desta jornada</h2>
             <ul className="mt-4 space-y-3">
               {milestones(state, scenario).map((m) => (
                 <li key={m.label} className="flex gap-3">
@@ -148,7 +153,7 @@ export function SummaryScreen() {
           </section>
 
           <section aria-labelledby="titulo-pessoas">
-            <h2 id="titulo-pessoas" className="font-serif text-2xl">
+            <h2 id="titulo-pessoas" className="font-display text-3xl font-medium">
               Pessoas
             </h2>
             {met.length === 0 ? (
@@ -166,7 +171,7 @@ export function SummaryScreen() {
               </ul>
             )}
 
-            <h2 className="mt-12 font-serif text-2xl">Finais deste universo</h2>
+            <h2 className="mt-12 font-display text-3xl font-medium">Finais deste universo</h2>
             <p className="mt-1 text-sm text-faint">
               {found.size} de {scenario.endings.length} descobertos neste navegador
             </p>

@@ -14,6 +14,13 @@ _Última atualização: 2026-12-12_
 | 5 — Testes, acessibilidade, responsividade, documentação | ✅ concluída, exceto Lighthouse (não medido) |
 | 6 — Deploy | ✅ Vercel (produção), autorizado em 2026-12-12: https://storyforge-livid-zeta.vercel.app |
 
+## Atualização — conteúdo e design (2026-12-12)
+
+- Novos universos: `src/scenarios/clara.ts` e `src/scenarios/lumens.ts` (5 finais cada). Total: 5 universos, 23 finais.
+- Novo design: `src/components/atmosphere/backdrop.tsx`, `src/features/home/hero-backdrops.tsx`, `src/features/game/components/chapter-card.tsx`; páginas de início, novo jogo, jogo e resumo redesenhadas.
+- Verificações após a mudança: lint ✅, typecheck ✅, `npm test` ✅ 96 testes, build ✅, Playwright ✅ 22 passaram / 2 pulados por projeto. Capturas refeitas em `docs/screenshots` (inclui hero, cartela de capítulo e os novos universos), sem erros de console.
+- **Produção ainda está na versão anterior**: novo deploy aguarda autorização.
+
 ## Verificações executadas (2026-12-12, Windows 11, Node 22.17.1)
 
 | Verificação | Resultado |
@@ -31,7 +38,7 @@ _Última atualização: 2026-12-12_
 - **Contrato:** respostas inválidas (quantidade de escolhas, IDs repetidos, tamanhos, evento desconhecido, delta exagerado), limites da ação livre e do nome.
 - **Serviço:** save/load, idempotência, conflito de revisão, concorrência (duas ações simultâneas → uma aplicada), resposta inválida com retry limitado, timeout sem retry, erro do provedor, eventos proibidos descartados, isolamento de sessões, exclusão.
 - **História longa:** 40 turnos por cenário com escolhas e ações livres (inclui injeção e HTML), invariantes a cada turno (sem contradição: pistas e decisões não regridem), orçamento do contexto, recarga idêntica.
-- **Cenários:** integridade das referências; **todos os 13 finais alcançáveis** por busca exaustiva; cada ofício alcança ao menos um final.
+- **Cenários:** integridade das referências; **todos os 23 finais alcançáveis** por busca exaustiva; cada ofício alcança ao menos um final.
 - **Saves:** migração (válido, corrompido, versão futura, cadeia de migrações, migração ausente), IndexedDB (fake-indexeddb) e memória com controle de revisão.
 - **E2E:** aventura completa até um final com ação livre e recarga no meio, ação livre equivalente a escolha, atalhos de teclado e foco, abas no celular, apagar partida, validação de nome, partida inexistente, movimento reduzido, ausência de rolagem horizontal em 320 px.
 

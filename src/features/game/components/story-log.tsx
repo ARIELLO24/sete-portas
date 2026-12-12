@@ -57,9 +57,9 @@ export function StoryLog({ history }: { history: TurnRecord[] }) {
       {latest && (
         <motion.article
           key={latest.id}
-          initial={reduceMotion ? false : { opacity: 0, y: 14 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+          initial={reduceMotion ? false : { opacity: 0, y: 14, filter: "blur(6px)" }}
+          animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+          transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
           aria-live="polite"
           className="scroll-mt-28"
         >
@@ -73,7 +73,7 @@ export function StoryLog({ history }: { history: TurnRecord[] }) {
           <h2
             ref={latestRef}
             tabIndex={-1}
-            className="mt-3 scroll-mt-28 font-serif text-3xl leading-tight tracking-tight text-balance focus:outline-none sm:text-[2.4rem]"
+            className="mt-3 scroll-mt-28 font-display text-4xl font-medium leading-[1.05] tracking-tight text-balance focus:outline-none sm:text-[3.2rem]"
           >
             {latest.sceneTitle}
           </h2>

@@ -4,18 +4,18 @@ export function Wordmark({ className = "" }: { className?: string }) {
   return (
     <Link href="/" className={`group inline-flex items-baseline gap-2 ${className}`} aria-label="StoryForge, página inicial">
       <span aria-hidden className="h-2 w-2 translate-y-[-2px] rounded-full bg-accent transition-transform duration-200 group-hover:scale-125" />
-      <span className="font-serif text-lg tracking-tight">StoryForge</span>
+      <span className="font-display text-2xl font-semibold tracking-tight">StoryForge</span>
     </Link>
   );
 }
 
-export function SiteHeader() {
+export function SiteHeader({ overlay = false }: { overlay?: boolean }) {
   return (
-    <header className="border-b border-line/70">
+    <header className={overlay ? "absolute inset-x-0 top-0 z-10" : "border-b border-line/70"}>
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 sm:px-8">
         <Wordmark />
         <nav aria-label="Principal">
-          <ul className="flex items-center gap-1 text-sm text-muted sm:gap-4">
+          <ul className={`flex items-center gap-1 text-sm sm:gap-4 ${overlay ? "text-white/75" : "text-muted"}`}>
             <li>
               <a href="#universos" className="rounded px-2 py-1 transition-colors hover:text-text">
                 Universos

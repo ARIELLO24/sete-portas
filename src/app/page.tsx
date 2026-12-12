@@ -1,11 +1,12 @@
 import Link from "next/link";
+import { Backdrop } from "@/components/atmosphere/backdrop";
 import { SiteFooter, SiteHeader } from "@/components/layout/site-header";
 import { buttonClasses } from "@/components/ui/button";
 import { ContinueLink } from "@/features/home/continue-link";
 import { EndingsProgress } from "@/features/home/endings-progress";
+import { HeroBackdrops } from "@/features/home/hero-backdrops";
 import { SavedGames } from "@/features/home/saved-games";
 import { SCENARIOS } from "@/scenarios";
-import { nevoeiro } from "@/scenarios/nevoeiro";
 
 const STEPS = [
   {
@@ -22,139 +23,116 @@ const STEPS = [
   },
 ];
 
-export default function Home() {
-  const preview = nevoeiro.start.intro.split("\n\n")[0];
-  const previewChoices = nevoeiro.storylets.filter((s) => s.at === "cais" && s.kind !== "move").slice(0, 2);
+const totalEndings = SCENARIOS.reduce((sum, s) => sum + s.endings.length, 0);
 
+export default function Home() {
   return (
     <>
-      <SiteHeader />
-      <main id="conteudo" className="atmosphere flex-1">
-        {/* Hero */}
-        <section className="mx-auto grid max-w-6xl gap-12 px-5 pb-20 pt-16 sm:px-8 md:grid-cols-12 md:pt-24 lg:pb-28">
-          <div className="md:col-span-7">
-            <p className="font-mono text-xs uppercase tracking-[0.18em] text-muted">
-              Aventuras interativas · narrativa por turnos
-            </p>
-            <h1 className="mt-6 font-serif text-[2.6rem] leading-[1.05] tracking-tight text-balance sm:text-6xl lg:text-7xl">
-              Toda escolha deixa rastro.
-            </h1>
-            <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted text-pretty">
-              Explore uma cidade sob névoa, uma estação à deriva e uma vila à beira da guerra. Converse,
-              investigue, faça promessas — e descubra que o mundo lembra de cada uma delas.
-            </p>
-            <div className="mt-9 flex flex-wrap items-center gap-3">
-              <a href="#universos" className={buttonClasses("primary", "lg")}>
-                Escolher um universo
-              </a>
-              <ContinueLink />
-            </div>
-            <p className="mt-6 font-mono text-xs text-faint">
-              Modo demonstrativo · funciona sem IA, sem conta e sem conexão com servidores
-            </p>
-          </div>
+      {/* Hero em tela cheia: cinco janelas para cinco mundos */}
+      <section className="film-grain relative isolate flex min-h-[100svh] flex-col overflow-hidden" aria-labelledby="hero-titulo">
+        <div className="absolute inset-0 -z-10">
+          <HeroBackdrops scenarios={SCENARIOS.map(({ id }) => ({ id }))} />
+        </div>
+        <div className="absolute inset-x-0 bottom-0 -z-10 h-2/3 bg-gradient-to-t from-bg via-bg/70 to-transparent" />
+        <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_20%_75%,rgb(10_10_11/0.8),transparent_60%)]" />
 
-          <figure
-            className="self-end rounded-lg border border-line bg-surface/70 p-6 md:col-span-5"
-            style={{ "--accent": nevoeiro.accent } as React.CSSProperties}
+        <SiteHeader overlay />
+
+        <div className="mx-auto flex w-full max-w-6xl flex-1 flex-col justify-end px-5 pb-20 pt-32 sm:px-8 lg:pb-28">
+          <p className="font-mono text-xs uppercase tracking-[0.22em] text-white/70">
+            Aventuras interativas · {SCENARIOS.length} universos · {totalEndings} finais
+          </p>
+          <h1
+            id="hero-titulo"
+            className="mt-5 max-w-4xl font-display text-[3.4rem] font-medium leading-[0.95] tracking-tight text-balance text-white sm:text-[5.5rem] lg:text-[7rem]"
           >
-            <figcaption className="font-mono text-[0.7rem] uppercase tracking-[0.16em] text-faint">
-              <span className="text-accent">Trecho real</span> · {nevoeiro.title}
-            </figcaption>
-            <p className="mt-4 font-serif text-[1.05rem] leading-relaxed text-text/90">{preview}</p>
-            <ol className="mt-5 space-y-2 border-t border-line pt-4 text-sm text-muted" aria-label="Exemplo de escolhas">
-              {previewChoices.map((choice, index) => (
-                <li key={choice.id} className="flex gap-3">
-                  <span className="font-mono text-accent">{index + 1}</span>
-                  <span>{choice.label}</span>
-                </li>
-              ))}
-              <li className="flex gap-3 text-faint">
-                <span className="font-mono">›</span>
-                <span className="italic">ou escreva o que quiser fazer…</span>
-              </li>
-            </ol>
-          </figure>
-        </section>
+            Toda escolha deixa rastro.
+          </h1>
+          <p className="mt-6 max-w-xl text-lg leading-relaxed text-white/75 text-pretty">
+            Atravesse a névoa de uma cidade portuária, o silêncio de uma estação em órbita, a intriga de uma vila nas
+            montanhas, a chuva de um caso sem solução e a luz de um vale encantado. O mundo lembra de cada passo.
+          </p>
+          <div className="mt-9 flex flex-wrap items-center gap-3">
+            <a href="#universos" className={buttonClasses("primary", "lg")}>
+              Escolher um universo
+            </a>
+            <ContinueLink />
+          </div>
+          <p className="mt-6 font-mono text-xs text-white/50">
+            Modo demonstrativo · funciona sem IA, sem conta e sem conexão com servidores
+          </p>
+        </div>
+      </section>
 
-        {/* Universos */}
-        <section id="universos" aria-labelledby="universos-titulo" className="mx-auto max-w-6xl scroll-mt-8 px-5 py-16 sm:px-8">
-          <div className="flex items-end justify-between gap-6">
-            <h2 id="universos-titulo" className="font-serif text-3xl sm:text-4xl">
+      <main id="conteudo" className="flex-1">
+        {/* Universos em faixas cinematográficas */}
+        <section id="universos" aria-labelledby="universos-titulo" className="scroll-mt-4 pt-20">
+          <div className="mx-auto flex max-w-6xl items-end justify-between gap-6 px-5 sm:px-8">
+            <h2 id="universos-titulo" className="font-display text-5xl font-medium sm:text-6xl">
               Universos
             </h2>
             <p className="hidden max-w-xs text-right text-sm text-muted sm:block">
-              Três histórias originais, cada uma com capítulos, personagens e finais próprios.
+              Histórias originais, cada uma com capítulos, personagens e finais próprios.
             </p>
           </div>
-          <ol className="mt-10 border-t border-line">
+          <ol className="mt-12">
             {SCENARIOS.map((scenario, index) => (
               <li
                 key={scenario.id}
-                className="group relative border-b border-line"
+                className="group relative isolate overflow-hidden border-t border-line"
                 style={{ "--accent": scenario.accent } as React.CSSProperties}
               >
-                <div className="grid gap-4 py-8 sm:grid-cols-12 sm:items-baseline sm:gap-6">
-                  <span className="font-mono text-sm text-accent sm:col-span-1">{String(index + 1).padStart(2, "0")}</span>
-                  <div className="sm:col-span-7">
-                    <h3 className="font-serif text-2xl transition-colors duration-200 group-hover:text-accent sm:text-[1.9rem]">
+                <div className="absolute inset-0 -z-10 transition-transform duration-700 ease-out group-hover:scale-[1.03] motion-reduce:transition-none">
+                  <Backdrop scenarioId={scenario.id} />
+                </div>
+                <div className="cine-fade-b absolute inset-0 -z-10 sm:hidden" />
+                <div className="cine-fade-l absolute inset-0 -z-10 hidden sm:block" />
+                <div className="mx-auto flex min-h-[26rem] max-w-6xl flex-col justify-end px-5 py-10 sm:min-h-[30rem] sm:justify-center sm:px-8">
+                  <div className="max-w-xl">
+                    <p className="font-mono text-xs uppercase tracking-[0.2em] text-accent">
+                      {String(index + 1).padStart(2, "0")} · {scenario.setting}
+                    </p>
+                    <h3 className="mt-3 font-display text-4xl font-medium leading-none tracking-tight sm:text-6xl">
                       <Link
                         href={`/aventuras/${scenario.id}`}
-                        className="after:absolute after:inset-0 focus-visible:outline-none focus-visible:after:rounded focus-visible:after:outline-2 focus-visible:after:outline-accent"
+                        className="after:absolute after:inset-0 focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:-outline-offset-4 focus-visible:after:outline-accent"
                       >
                         {scenario.title}
                       </Link>
                     </h3>
-                    <p className="mt-2 max-w-xl leading-relaxed text-muted">{scenario.tagline}</p>
+                    <p className="mt-4 text-lg leading-relaxed text-text/85">{scenario.tagline}</p>
+                    <p className="mt-5 flex flex-wrap gap-x-4 gap-y-1 font-mono text-xs text-muted">
+                      <span>{scenario.chapters.length} capítulos</span>
+                      <span>{scenario.traits.length} ofícios</span>
+                      <EndingsProgress scenarioId={scenario.id} total={scenario.endings.length} />
+                    </p>
+                    <span
+                      aria-hidden
+                      className="mt-7 inline-flex items-center gap-2 border-b border-accent/60 pb-1 text-sm text-accent transition-all duration-300 group-hover:gap-4"
+                    >
+                      Entrar neste universo <span>→</span>
+                    </span>
                   </div>
-                  <dl className="flex flex-wrap gap-x-4 gap-y-1 font-mono text-xs text-faint sm:col-span-3 sm:flex-col">
-                    <div>
-                      <dt className="sr-only">Ambientação</dt>
-                      <dd>{scenario.setting}</dd>
-                    </div>
-                    <div>
-                      <dt className="sr-only">Estrutura</dt>
-                      <dd>
-                        {scenario.chapters.length} capítulos · {scenario.endings.length} finais
-                      </dd>
-                    </div>
-                    <div>
-                      <dt className="sr-only">Finais descobertos</dt>
-                      <dd>
-                        <EndingsProgress scenarioId={scenario.id} total={scenario.endings.length} />
-                      </dd>
-                    </div>
-                  </dl>
-                  <span
-                    aria-hidden
-                    className="hidden text-right text-xl text-faint transition-all duration-200 group-hover:translate-x-1 group-hover:text-accent sm:col-span-1 sm:block"
-                  >
-                    →
-                  </span>
                 </div>
               </li>
             ))}
           </ol>
-          <p className="mt-6 text-sm text-faint">
+          <p className="mx-auto max-w-6xl px-5 py-6 text-sm text-faint sm:px-8">
             Cenário personalizado e editor de universos estão planejados para uma próxima versão.
           </p>
         </section>
 
         {/* Partidas */}
-        <section id="partidas" aria-labelledby="partidas-titulo" className="mx-auto max-w-6xl scroll-mt-8 px-5 py-16 sm:px-8">
-          <h2 id="partidas-titulo" className="font-serif text-3xl sm:text-4xl">
+        <section id="partidas" aria-labelledby="partidas-titulo" className="mx-auto max-w-6xl scroll-mt-8 px-5 py-20 sm:px-8">
+          <h2 id="partidas-titulo" className="font-display text-5xl font-medium">
             Partidas salvas
           </h2>
           <SavedGames />
         </section>
 
         {/* Como funciona */}
-        <section
-          id="como-funciona"
-          aria-labelledby="como-titulo"
-          className="mx-auto max-w-6xl scroll-mt-8 px-5 pb-24 pt-16 sm:px-8"
-        >
-          <h2 id="como-titulo" className="font-serif text-3xl sm:text-4xl">
+        <section id="como-funciona" aria-labelledby="como-titulo" className="mx-auto max-w-6xl scroll-mt-8 px-5 pb-24 pt-8 sm:px-8">
+          <h2 id="como-titulo" className="font-display text-5xl font-medium">
             Como funciona
           </h2>
           <ol className="mt-10 grid gap-10 md:grid-cols-3">

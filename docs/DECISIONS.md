@@ -49,3 +49,11 @@ Registro das decisões técnicas e de produto, com o motivo. Mais recentes no fi
 ## D13 — Busca exaustiva de finais nos testes
 **Decisão:** um teste faz busca em largura sobre as escolhas sugeridas e exige que todos os finais sejam alcançáveis, sem conclusão antes do mínimo de turnos; o caminho encontrado é reexecutado no motor completo.
 **Motivo:** editar conteúdo narrativo quebra caminhos com facilidade; o teste pega isso. Custo: ~50 s no conjunto de testes.
+
+## D14 — Dois universos novos (2026-12-12)
+**Decisão:** “Sete Dias Sem Clara” (investigação de desaparecimento, noir anos 1960) e “A Migração dos Lumens” (vale com criaturas fictícias). Completam os cenários listados no harness, exceto o personalizado.
+**Motivo:** pedido do responsável (“mais conteúdo”), escolhendo novos universos em vez de aprofundar os existentes. Nenhuma mudança no motor foi necessária: os testes parametrizados cobriram os novos cenários automaticamente (integridade, alcance de todos os finais, 40 turnos).
+
+## D15 — Direção visual cinematográfica (2026-12-12)
+**Decisão:** cada universo ganha uma atmosfera ilustrada só com SVG e CSS (farol com facho, gigante gasoso, montanhas com brasas, cidade sob chuva, vale com luzes flutuantes). Hero em tela cheia alternando os universos, universos em faixas largas, cartela de capítulo ao começar e ao mudar de capítulo, transição com desfoque entre cenas. Títulos em Cormorant Garamond; narrativa continua em Literata.
+**Motivo:** escolha do responsável entre três direções. SVG/CSS mantém a regra de não depender de imagens externas e permite pausar tudo com `prefers-reduced-motion` (cartela fica estática e mais curta; hero não alterna).

@@ -4,17 +4,20 @@ Aventuras interativas de ficção com escolhas que importam, memória do mundo e
 
 > **Estado atual:** MVP em **modo demonstrativo**. O narrador combina trechos escritos à mão com regras determinísticas. **Não há IA generativa em execução**: nenhuma chave de API, nenhum custo, nenhum servidor de IA. A integração com IA real está planejada (Fase 4) e usará o mesmo contrato validado.
 
+![Página inicial](docs/screenshots/hero-desktop.png)
+
 ![Tela de jogo no desktop](docs/screenshots/jogo-desktop.png)
 
 ## O que funciona hoje
 
 | Recurso | Estado |
 |---|---|
-| Três universos originais (Porto Lume, Estação Meridiana, Pedralva) | ✅ implementado |
+| Cinco universos originais (Porto Lume, Estação Meridiana, Pedralva, Sete Dias Sem Clara, A Migração dos Lumens) | ✅ implementado |
 | Nome e ofício do personagem (o ofício muda caminhos e relações) | ✅ |
 | Narrativa por turnos, 3 escolhas sugeridas + ação livre | ✅ (ação livre interpretada por palavras-chave) |
 | Inventário, confiança de personagens, pistas, objetivos, diário | ✅ |
-| Decisões irreversíveis e 4–5 finais por universo | ✅ todos verificados como alcançáveis |
+| Decisões irreversíveis e 4–5 finais por universo (23 no total) | ✅ todos verificados como alcançáveis |
+| Visual cinematográfico: atmosfera ilustrada (SVG/CSS) por universo, cartelas de capítulo | ✅ sem imagens externas; animações desligadas com movimento reduzido |
 | Save automático local (IndexedDB) versionado, retomar e apagar | ✅ |
 | Resumo da jornada, marcos e finais descobertos | ✅ |
 | Interface responsiva, abas no celular, teclado, movimento reduzido | ✅ |
@@ -59,11 +62,11 @@ Detalhes, diagramas e contratos em [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md
 src/
   domain/          motor puro: schemas, regras, contexto, serviço de turno
   narrative/mock/  narrador demonstrativo determinístico
-  scenarios/       conteúdo dos três universos (dados declarativos)
+  scenarios/       conteúdo dos cinco universos (dados declarativos)
   lib/storage/     saves: IndexedDB, memória e migrações
   server/ai/       preparação para IA real (renderização do prompt, JSON Schema)
   features/        telas: início, novo jogo, jogo, resumo
-  components/      layout e primitivos de UI
+  components/      layout, atmosferas ilustradas e primitivos de UI
 tests/unit         Vitest      tests/e2e   Playwright
 ```
 
@@ -83,5 +86,5 @@ Cada universo é um arquivo em `src/scenarios/`. Locais, personagens, objetos, p
 
 - **Requisitos e direção:** harness fornecido pelo autor (`CLAUDE.md`). *Revise esta seção para descrever com precisão a sua contribuição.*
 - **Implementação:** gerada com Claude Code seguindo o harness, em etapas, com checagens de lint, tipos, testes e build a cada etapa.
-- **Histórias:** os três universos, personagens e textos são originais, escritos durante o desenvolvimento assistido por IA.
-- **Verificação:** 86 testes unitários/integração e 18 E2E (desktop e celular) — ver `docs/PROGRESS.md` para o que foi executado e quando. Não há métricas de uso: o projeto não foi publicado.
+- **Histórias:** os cinco universos, personagens e textos são originais, escritos durante o desenvolvimento assistido por IA.
+- **Verificação:** 96 testes unitários/integração e 22 E2E (desktop e celular) — ver `docs/PROGRESS.md` para o que foi executado e quando. Não há métricas de uso: o projeto não foi publicado.
