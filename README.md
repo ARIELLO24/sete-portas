@@ -1,36 +1,87 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# StoryForge
 
-## Getting Started
+Aventuras interativas de ficção com escolhas que importam, memória do mundo e finais diferentes. Projeto de portfólio de *vibe coding*: o código foi escrito com assistência de IA (Claude Code) a partir de um harness de requisitos fornecido pelo autor, com revisão e testes automatizados descritos abaixo.
 
-First, run the development server:
+> **Estado atual:** MVP em **modo demonstrativo**. O narrador combina trechos escritos à mão com regras determinísticas. **Não há IA generativa em execução**: nenhuma chave de API, nenhum custo, nenhum servidor de IA. A integração com IA real está planejada (Fase 4) e usará o mesmo contrato validado.
+
+![Tela de jogo no desktop](docs/screenshots/jogo-desktop.png)
+
+## O que funciona hoje
+
+| Recurso | Estado |
+|---|---|
+| Três universos originais (Porto Lume, Estação Meridiana, Pedralva) | ✅ implementado |
+| Nome e ofício do personagem (o ofício muda caminhos e relações) | ✅ |
+| Narrativa por turnos, 3 escolhas sugeridas + ação livre | ✅ (ação livre interpretada por palavras-chave) |
+| Inventário, confiança de personagens, pistas, objetivos, diário | ✅ |
+| Decisões irreversíveis e 4–5 finais por universo | ✅ todos verificados como alcançáveis |
+| Save automático local (IndexedDB) versionado, retomar e apagar | ✅ |
+| Resumo da jornada, marcos e finais descobertos | ✅ |
+| Interface responsiva, abas no celular, teclado, movimento reduzido | ✅ |
+| Narrador com IA real | 🕓 planejado (contrato, validação e renderização de prompt já existem) |
+| Contas, saves na nuvem, editor de cenários, cenário personalizado | 🕓 planejado |
+
+## Como rodar
+
+Requisitos: Node.js 20.9+ (testado com 22.17) e npm.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm ci                # instala dependências exatas do lockfile
+npm run dev           # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Nenhuma variável de ambiente é necessária. Veja `.env.example` para as reservadas à Fase 4.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Comandos
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Comando | O que faz |
+|---|---|
+| `npm run dev` | servidor de desenvolvimento |
+| `npm run build` / `npm start` | build de produção e servidor |
+| `npm run lint` | ESLint |
+| `npm run typecheck` | TypeScript estrito |
+| `npm test` | testes unitários e de integração (Vitest) |
+| `npm run test:e2e` | testes E2E (Playwright; faz build antes com `npm run build`) |
+| `npm run check` | lint + typecheck + testes + build |
+| `node scripts/capture-screens.mjs` | gera capturas reais em `docs/screenshots` (servidor rodando na porta 3100) |
 
-## Learn More
+Para o E2E, instale o navegador uma vez com `npx playwright install chromium`.
 
-To learn more about Next.js, take a look at the following resources:
+**Problema conhecido do npm no Windows:** se o Vitest acusar `Cannot find native binding` (rolldown), apague `node_modules` e rode `npm ci` de novo (bug do npm com dependências opcionais, npm/cli#4828).
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Arquitetura em uma frase
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Um **motor de regras puro** (TypeScript, sem React/Next) recebe a ação do jogador, pede ao **narrador** uma resposta estruturada, **valida com Zod**, aplica só os eventos permitidos e grava o resultado com **controle de revisão**. O narrador propõe; o motor decide.
 
-## Deploy on Vercel
+Detalhes, diagramas e contratos em [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md). Decisões e motivos em [`docs/DECISIONS.md`](docs/DECISIONS.md). Contrato do narrador e plano de IA em [`docs/AI.md`](docs/AI.md). Andamento e testes em [`docs/PROGRESS.md`](docs/PROGRESS.md).
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```
+src/
+  domain/          motor puro: schemas, regras, contexto, serviço de turno
+  narrative/mock/  narrador demonstrativo determinístico
+  scenarios/       conteúdo dos três universos (dados declarativos)
+  lib/storage/     saves: IndexedDB, memória e migrações
+  server/ai/       preparação para IA real (renderização do prompt, JSON Schema)
+  features/        telas: início, novo jogo, jogo, resumo
+  components/      layout e primitivos de UI
+tests/unit         Vitest      tests/e2e   Playwright
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Como editar conteúdo
+
+Cada universo é um arquivo em `src/scenarios/`. Locais, personagens, objetos, pistas, objetivos, decisões e finais são declarados como dados; os trechos jogáveis são *storylets* com condições declarativas (`{ clue: "x" }`, `{ trust: "vera", min: 2 }` etc.). Ao editar, rode `npm test`: o teste de cenários valida referências e limites e **verifica por busca exaustiva que todos os finais continuam alcançáveis**.
+
+## Limitações conhecidas
+
+- O narrador demonstrativo entende ações livres por palavras-chave: ações sem correspondência recebem uma resposta neutra, sem efeito. Ele não improvisa como uma IA generativa.
+- Os saves ficam no navegador em que a partida foi criada; limpar os dados do site apaga as partidas.
+- Há uma latência simulada de ~0,3 s por turno para o estado “O narrador está escrevendo…” ser perceptível.
+- Sem contas, nuvem ou compartilhamento (fora do escopo do MVP).
+- Lighthouse não foi medido nesta versão.
+
+## Uso de IA e autoria
+
+- **Requisitos e direção:** harness fornecido pelo autor (`CLAUDE.md`). *Revise esta seção para descrever com precisão a sua contribuição.*
+- **Implementação:** gerada com Claude Code seguindo o harness, em etapas, com checagens de lint, tipos, testes e build a cada etapa.
+- **Histórias:** os três universos, personagens e textos são originais, escritos durante o desenvolvimento assistido por IA.
+- **Verificação:** 86 testes unitários/integração e 18 E2E (desktop e celular) — ver `docs/PROGRESS.md` para o que foi executado e quando. Não há métricas de uso: o projeto não foi publicado.

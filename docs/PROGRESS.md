@@ -1,0 +1,59 @@
+# Progresso
+
+_Última atualização: 2026-12-12_
+
+## Fases
+
+| Fase | Estado |
+|---|---|
+| 0 — Inspeção, perguntas, plano aprovado | ✅ concluída |
+| 1 — Scaffold, design tokens, início e cenários | ✅ concluída |
+| 2 — Motor determinístico, escolhas, estado e finais | ✅ concluída |
+| 3 — Interface de jogo, diário e saves | ✅ concluída |
+| 4 — IA real | 🟡 parcial: contrato, validação, testes de falha do provedor, renderização de prompt e JSON Schema prontos. **Sem adaptador de provedor** (orçamento zero; aguarda decisão) |
+| 5 — Testes, acessibilidade, responsividade, documentação | ✅ concluída, exceto Lighthouse (não medido) |
+| 6 — Deploy | ⏸ aguardando autorização |
+
+## Verificações executadas (2026-12-12, Windows 11, Node 22.17.1)
+
+| Verificação | Resultado |
+|---|---|
+| `npm run lint` | ✅ 0 problemas |
+| `npm run typecheck` | ✅ sem erros |
+| `npm test` | ✅ 8 arquivos, 86 testes (~100 s, dos quais ~50 s são a busca de finais) |
+| `npm run build` | ✅ build de produção |
+| `npx playwright test` | ✅ 18 passaram, 2 pulados por projeto (atalhos de teclado só no desktop; abas só no celular). Chromium desktop 1440×900 e Pixel 7 |
+| Capturas reais 375/768/1440 | ✅ `docs/screenshots`, sem erros de console |
+
+### O que os testes cobrem
+
+- **Motor:** inventário (duplicatas, inexistentes, reobtenção), relações (precisa conhecer, limites ±5), pistas, objetivos encerrados, locais bloqueados, marcadores não declarados, imutabilidade da entrada, capítulo de 1 em 1, finais prematuros, ações após o fim.
+- **Contrato:** respostas inválidas (quantidade de escolhas, IDs repetidos, tamanhos, evento desconhecido, delta exagerado), limites da ação livre e do nome.
+- **Serviço:** save/load, idempotência, conflito de revisão, concorrência (duas ações simultâneas → uma aplicada), resposta inválida com retry limitado, timeout sem retry, erro do provedor, eventos proibidos descartados, isolamento de sessões, exclusão.
+- **História longa:** 40 turnos por cenário com escolhas e ações livres (inclui injeção e HTML), invariantes a cada turno (sem contradição: pistas e decisões não regridem), orçamento do contexto, recarga idêntica.
+- **Cenários:** integridade das referências; **todos os 13 finais alcançáveis** por busca exaustiva; cada ofício alcança ao menos um final.
+- **Saves:** migração (válido, corrompido, versão futura, cadeia de migrações, migração ausente), IndexedDB (fake-indexeddb) e memória com controle de revisão.
+- **E2E:** aventura completa até um final com ação livre e recarga no meio, ação livre equivalente a escolha, atalhos de teclado e foco, abas no celular, apagar partida, validação de nome, partida inexistente, movimento reduzido, ausência de rolagem horizontal em 320 px.
+
+### Problemas encontrados e corrigidos durante a verificação
+
+- Com `prefers-reduced-motion`, a cena nova ainda entrava com translação (o `MotionConfig` não bastou) → `useReducedMotion` explícito (pego pelo E2E).
+- Busca de finais levava 518 s → memoização de `allowedFlags` e busca só sobre o estado canônico (~50 s).
+- Bug do npm com binários opcionais do rolldown no Windows → reinstalação limpa (lockfile agora inclui todas as plataformas).
+- Textos com gênero gramatical presumido do jogador → reescritos (D12).
+
+## Pendências / próximos passos
+
+1. **Decidir o provedor de IA e o orçamento** para a Fase 4: adaptador server-side, Route Handler de turno, estado no servidor ou assinado (D3), rate limit.
+2. Medir Lighthouse (acessibilidade e desempenho) e registrar as condições.
+3. Revisar a seção “Uso de IA e autoria” do README com a contribuição real do autor.
+4. Deploy na Vercel, somente com autorização.
+5. Expansão (pós-validação): cenário personalizado, editor de cenários, contas e saves na nuvem.
+
+## Arquivos relevantes
+
+- Motor: `src/domain/engine.ts`, `src/domain/service.ts`, `src/domain/schemas.ts`, `src/domain/context.ts`
+- Narrador demo: `src/narrative/mock/`
+- Conteúdo: `src/scenarios/*.ts`
+- Tela de jogo: `src/features/game/components/game-screen.tsx`
+- Testes: `tests/unit/`, `tests/e2e/adventure.spec.ts`
