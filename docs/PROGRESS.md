@@ -19,7 +19,7 @@ _Última atualização: 2026-12-12_
 - Ação livre: `actionHints` no contrato (D16), painel com verbos, ideias e ajuda em `turn-controls.tsx`. Save v2 com migração.
 - 3D: `src/components/three/` (modelos, canvas, wrapper com detecção de GPU), `src/features/home/hero-showcase.tsx` (D17).
 - Verificações: lint ✅, typecheck ✅, `npm test` ✅ 103 testes, build ✅, Playwright ✅ 28 passaram / 2 pulados por projeto (workers limitados a 3 por causa do WebGL em CPU).
-- **Produção ainda está na versão anterior**: novo deploy aguarda autorização.
+- Publicado em produção (autorizado em 2026-12-12): fluxo completo e 3D (`?3d`) verificados no endereço público, sem erros de console.
 
 ## Atualização — conteúdo e design (2026-12-12)
 
