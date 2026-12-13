@@ -1,5 +1,7 @@
 # Sete Portas
 
+[![CI](https://github.com/ARIELLO24/sete-portas/actions/workflows/ci.yml/badge.svg)](https://github.com/ARIELLO24/sete-portas/actions/workflows/ci.yml)
+
 Aventuras interativas de ficção com escolhas que importam, memória do mundo e finais diferentes. Projeto de portfólio de *vibe coding*: o código foi escrito com assistência de IA (Claude Code) a partir de um harness de requisitos fornecido pelo autor, com revisão e testes automatizados descritos abaixo.
 
 **Jogue agora:** https://sete-portas.vercel.app
@@ -52,6 +54,8 @@ Nenhuma variável de ambiente é necessária. Veja `.env.example` para as reserv
 | `node scripts/capture-screens.mjs` | gera capturas reais em `docs/screenshots` (servidor rodando na porta 3100) |
 
 **Deploy:** o repositório está conectado à Vercel; cada push na `main` publica em https://sete-portas.vercel.app.
+
+**Integração contínua:** a cada push e pull request, o GitHub Actions (`.github/workflows/ci.yml`) roda lint, typecheck, testes unitários, build e os testes E2E (desktop e celular).
 
 Para o E2E, instale o navegador uma vez com `npx playwright install chromium`.
 
