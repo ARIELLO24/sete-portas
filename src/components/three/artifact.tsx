@@ -9,15 +9,33 @@ const ArtifactCanvas = dynamic(() => import("./artifact-canvas"), { ssr: false }
 
 let webglSupport: boolean | null = null;
 
+function forced3D(): boolean {
+  try {
+    return new URLSearchParams(window.location.search).has("3d");
+  } catch {
+    return false;
+  }
+}
+
+/** Aparelho modesto: pouca memória, poucos núcleos ou economia de dados ativada. */
+function isLowEnd(): boolean {
+  const nav = navigator as Navigator & { deviceMemory?: number; connection?: { saveData?: boolean } };
+  if (nav.connection?.saveData) return true;
+  if (nav.deviceMemory !== undefined && nav.deviceMemory < 4) return true;
+  if (nav.hardwareConcurrency !== undefined && nav.hardwareConcurrency < 4) return true;
+  return false;
+}
+
 /**
- * Só ativa o 3D com aceleração de GPU. Renderizadores por software
- * (SwiftShader, llvmpipe) deixariam a página lenta em máquinas sem GPU;
- * nesses casos fica só a ilustração SVG. `?3d` na URL força o 3D (testes).
+ * Só ativa o 3D com aceleração de GPU e em aparelhos com folga. Renderizadores
+ * por software (SwiftShader, llvmpipe) e aparelhos modestos ficam só com a
+ * ilustração SVG. `?3d` na URL força o 3D (testes e demonstração).
  */
 function hasWebGL(): boolean {
   if (webglSupport !== null) return webglSupport;
   try {
-    if (new URLSearchParams(window.location.search).has("3d")) return (webglSupport = true);
+    if (forced3D()) return (webglSupport = true);
+    if (isLowEnd()) return (webglSupport = false);
     const canvas = document.createElement("canvas");
     const gl = (canvas.getContext("webgl2") ?? canvas.getContext("webgl")) as WebGLRenderingContext | null;
     if (!gl) return (webglSupport = false);
@@ -31,6 +49,47 @@ function hasWebGL(): boolean {
   return webglSupport;
 }
 const noopSubscribe = () => () => undefined;
+
+/*
+ * O 3D é enfeite: three.js (~930 KB) só é baixado depois que a pessoa
+ * interage com a página (mouse, toque, rolagem, teclado) ou após 6 s sem
+ * interação. Assim ele não disputa a thread principal com o carregamento.
+ */
+let engaged = false;
+let armed = false;
+const engagedListeners = new Set<() => void>();
+const ENGAGE_EVENTS = ["pointermove", "pointerdown", "touchstart", "wheel", "scroll", "keydown"] as const;
+
+function armEngagement() {
+  if (armed) return;
+  armed = true;
+  if (forced3D()) {
+    engaged = true;
+    return;
+  }
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const fire = () => {
+    if (engaged) return;
+    engaged = true;
+    clearTimeout(timer);
+    ENGAGE_EVENTS.forEach((e) => window.removeEventListener(e, fire));
+    engagedListeners.forEach((listener) => listener());
+  };
+  ENGAGE_EVENTS.forEach((e) => window.addEventListener(e, fire, { passive: true }));
+  const startTimer = () => {
+    timer = setTimeout(fire, 6000);
+  };
+  if (document.readyState === "complete") startTimer();
+  else window.addEventListener("load", startTimer, { once: true });
+}
+
+function subscribeEngaged(listener: () => void) {
+  engagedListeners.add(listener);
+  armEngagement();
+  return () => {
+    engagedListeners.delete(listener);
+  };
+}
 
 interface ArtifactProps {
   scenarioId: string;
@@ -48,6 +107,7 @@ interface ArtifactProps {
 export function Artifact({ scenarioId, accent, label, className = "", showHint = true }: ArtifactProps) {
   const reduceMotion = useReducedMotion() ?? false;
   const supported = useSyncExternalStore(noopSubscribe, hasWebGL, () => false);
+  const ready = useSyncExternalStore(subscribeEngaged, () => engaged, () => false);
   const ref = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(false);
 
@@ -61,10 +121,12 @@ export function Artifact({ scenarioId, accent, label, className = "", showHint =
 
   return (
     <div ref={ref} className={`relative ${className}`} role="img" aria-label={`${label} (modelo 3D; arraste para girar)`}>
-      {supported && (
-        <ArtifactCanvas scenarioId={scenarioId} accent={accent} reduceMotion={reduceMotion} visible={visible} />
+      {supported && ready && (
+        <div className="sf-fade-in absolute inset-0">
+          <ArtifactCanvas scenarioId={scenarioId} accent={accent} reduceMotion={reduceMotion} visible={visible} />
+        </div>
       )}
-      {supported && showHint && (
+      {supported && ready && showHint && (
         <p aria-hidden className="pointer-events-none absolute bottom-2 left-1/2 -translate-x-1/2 font-mono text-[0.65rem] uppercase tracking-[0.2em] text-white/40">
           Arraste para girar
         </p>

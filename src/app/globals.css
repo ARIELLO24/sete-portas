@@ -13,7 +13,7 @@
   --line-strong: #3a3a36;
   --text: #ecebe6;
   --muted: #a8a69e;
-  --faint: #77756e;
+  --faint: #8a8880;
   --danger: #e08a7a;
   --accent: #cfc8b8;
   --accent-ink: #0e0e0d;
@@ -115,86 +115,9 @@ body {
 /* Atmosferas (fundos ilustrados)                                      */
 /* ------------------------------------------------------------------ */
 
-.sf-beam {
-  animation: sf-beam 9s ease-in-out infinite alternate;
-}
-@keyframes sf-beam {
-  from { transform: rotate(-14deg); }
-  to { transform: rotate(16deg); }
-}
-
-.sf-pulse {
-  animation: sf-pulse 4s ease-in-out infinite;
-}
-@keyframes sf-pulse {
-  0%, 100% { opacity: 0.75; }
-  50% { opacity: 1; }
-}
-
-.sf-drift {
-  animation: sf-drift 26s ease-in-out infinite alternate;
-}
-.sf-drift-slow {
-  animation: sf-drift 40s ease-in-out infinite alternate-reverse;
-}
-@keyframes sf-drift {
-  from { transform: translateX(-90px); }
-  to { transform: translateX(90px); }
-}
-
-.sf-twinkle {
-  animation: sf-twinkle 5s ease-in-out infinite;
-}
-@keyframes sf-twinkle {
-  0%, 100% { opacity: 0.2; }
-  50% { opacity: 0.95; }
-}
-
-.sf-bands {
-  animation: sf-bands 60s linear infinite alternate;
-}
-@keyframes sf-bands {
-  from { transform: translateX(-40px); }
-  to { transform: translateX(40px); }
-}
-
-.sf-orbit {
-  animation: sf-orbit 30s ease-in-out infinite alternate;
-}
-@keyframes sf-orbit {
-  from { transform: translate(-30px, 10px) rotate(-6deg); }
-  to { transform: translate(40px, -14px) rotate(5deg); }
-}
-
-.sf-rise {
-  animation: sf-rise 9s linear infinite;
-  opacity: 0;
-}
-@keyframes sf-rise {
-  0% { transform: translateY(0); opacity: 0; }
-  15% { opacity: 0.9; }
-  100% { transform: translateY(-320px) translateX(40px); opacity: 0; }
-}
-
-.sf-flicker {
-  animation: sf-flicker 7s steps(1) infinite;
-}
-@keyframes sf-flicker {
-  0%, 100% { opacity: 0.55; }
-  48% { opacity: 0.1; }
-  52% { opacity: 0.55; }
-  80% { opacity: 0.2; }
-}
-
-.sf-float {
-  animation: sf-float 8s ease-in-out infinite alternate;
-}
-@keyframes sf-float {
-  from { transform: translate(0, 0); opacity: 0.55; }
-  to { transform: translate(18px, -28px); opacity: 1; }
-}
-
+/* Chuva animada com transform (composta na GPU), não com background-position. */
 .sf-rain {
+  inset: -220px 0 0 0 !important;
   background-image: repeating-linear-gradient(
     105deg,
     rgb(170 190 220 / 0.09) 0 1px,
@@ -202,11 +125,25 @@ body {
   );
   background-size: 220px 220px;
   animation: sf-rain 0.9s linear infinite;
-  mix-blend-mode: screen;
+  will-change: transform;
 }
 @keyframes sf-rain {
-  from { background-position: 0 0; }
-  to { background-position: -60px 220px; }
+  from { transform: translate(0, 0); }
+  to { transform: translate(0, 220px); }
+}
+
+.sf-fade-in {
+  animation: sf-fade-in 0.9s ease-out both;
+}
+@keyframes sf-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Seções fora da tela não são estilizadas nem pintadas (pausa as animações delas). */
+.offscreen-skip {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 30rem;
 }
 
 /* Vinheta cinematográfica para textos sobre ilustração */

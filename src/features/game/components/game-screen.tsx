@@ -51,7 +51,7 @@ export function GameScreen() {
         aria-hidden
         className={`pointer-events-none fixed inset-x-0 top-0 -z-10 h-[75vh] transition-opacity duration-1000 ${state.ending ? "opacity-70" : "opacity-40"}`}
       >
-        <Backdrop scenarioId={scenario.id} />
+        <Backdrop scenarioId={scenario.id} priority />
         <div className="cine-fade-b absolute inset-0" />
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_40%,transparent,rgb(10_10_11/0.6))]" />
       </div>

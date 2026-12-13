@@ -25,7 +25,7 @@ export default async function NewAdventurePage({ params }: PageProps<"/aventuras
   return (
     <div className="relative isolate flex min-h-full flex-1 flex-col" style={{ "--accent": scenario.accent } as React.CSSProperties}>
       <div className="absolute inset-x-0 top-0 -z-10 h-[85vh] min-h-[36rem] overflow-hidden">
-        <Backdrop scenarioId={scenario.id} className="opacity-70" />
+        <Backdrop scenarioId={scenario.id} className="opacity-70" priority />
         <div className="cine-fade-b absolute inset-0" />
         <div className="cine-fade-l absolute inset-0 hidden md:block" />
       </div>

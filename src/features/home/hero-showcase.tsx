@@ -35,10 +35,10 @@ export function HeroShowcase({ scenarios }: HeroShowcaseProps) {
             key={s.id}
             aria-hidden
             className={`absolute inset-0 transition-opacity duration-[1800ms] ease-in-out ${
-              i === index ? "opacity-100" : "opacity-0 [&_*]:[animation-play-state:paused]"
+              i === index ? "opacity-100" : "opacity-0"
             }`}
           >
-            <Backdrop scenarioId={s.id} />
+            <Backdrop scenarioId={s.id} priority={i === 0} />
           </div>
         ))}
       </div>

@@ -77,7 +77,7 @@ export default function Home() {
             {SCENARIOS.map((scenario, index) => (
               <li
                 key={scenario.id}
-                className="group relative isolate overflow-hidden border-t border-line"
+                className="offscreen-skip group relative isolate overflow-hidden border-t border-line"
                 style={{ "--accent": scenario.accent } as React.CSSProperties}
               >
                 <div className="absolute inset-0 -z-10 transition-transform duration-700 ease-out group-hover:scale-[1.03] motion-reduce:transition-none">
