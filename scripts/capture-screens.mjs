@@ -26,6 +26,15 @@ for (const vp of viewports) {
   await page.waitForLoadState("networkidle");
   await page.waitForTimeout(800);
   await page.screenshot({ path: `${out}/hero-${vp.name}.png` });
+  // Rola a página para renderizar seções com content-visibility e carregar imagens preguiçosas.
+  await page.evaluate(async () => {
+    for (let y = 0; y < document.body.scrollHeight; y += 500) {
+      window.scrollTo(0, y);
+      await new Promise((r) => setTimeout(r, 120));
+    }
+    window.scrollTo(0, 0);
+  });
+  await page.waitForTimeout(600);
   await page.screenshot({ path: `${out}/home-${vp.name}.png`, fullPage: true });
 
   await page.goto(`${base}/aventuras/nevoeiro`);

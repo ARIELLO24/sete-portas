@@ -1,10 +1,12 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useId, useState, type FormEvent } from "react";
+import { useId, useState, useSyncExternalStore, type FormEvent } from "react";
 import { Button } from "@/components/ui/button";
 import { LIMITS, PlayerNameSchema } from "@/domain/schemas";
 import { getRuntime, newId } from "@/features/game/runtime";
+
+const noopSubscribe = () => () => undefined;
 
 interface TraitOption {
   id: string;
@@ -20,6 +22,9 @@ export function NewGameForm({ scenarioId, traits }: { scenarioId: string; traits
   const [traitId, setTraitId] = useState(traits[0]?.id ?? "");
   const [error, setError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
+  // false no servidor e durante a hidratação: impede envio nativo do formulário
+  // (recarregaria a página com ?nome=...) antes de o JavaScript assumir.
+  const hydrated = useSyncExternalStore(noopSubscribe, () => true, () => false);
 
   async function onSubmit(event: FormEvent) {
     event.preventDefault();
@@ -98,7 +103,7 @@ export function NewGameForm({ scenarioId, traits }: { scenarioId: string; traits
         </p>
       )}
 
-      <Button type="submit" size="lg" className="w-full" disabled={submitting}>
+      <Button type="submit" size="lg" className="w-full" disabled={!hydrated || submitting}>
         {submitting ? "Preparando a história…" : "Começar aventura"}
       </Button>
     </form>

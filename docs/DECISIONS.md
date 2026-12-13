@@ -70,3 +70,14 @@ Registro das decisões técnicas e de produto, com o motivo. Mais recentes no fi
 ## D18 — Nome do produto: Sete Portas (2026-12-12)
 **Decisão:** o nome provisório “StoryForge” foi substituído por “Sete Portas”, escolhido pelo responsável entre as sugestões. A home apresenta os universos como “portas” (cinco abertas).
 **Mantido de propósito:** identificadores internos `storyforge` (banco IndexedDB) e `storyforge:v1:finais` (localStorage). Trocá-los apagaria, na prática, as partidas e finais já salvos pelos jogadores; não aparecem para o visitante. O projeto e o endereço na Vercel também ainda usam o nome antigo.
+
+## D19 — Desempenho: ilustrações como arquivos e 3D sob demanda (2026-12-12)
+**Contexto:** Lighthouse em produção deu desempenho 63–69 com até 5,2 s de bloqueio da thread principal (celular simulado) e acessibilidade 96 (contraste).
+**Decisões:**
+- As atmosferas viraram SVG estáticos servidos em `/atmosferas/<id>.svg` (gerados no build a partir de `src/lib/atmospheres.ts`) e usados em `<img>`, com variante `-estatica.svg` via `<picture>` para movimento reduzido. Tirou ~1.000 elementos SVG da árvore do React: HTML da home de 223 KB para 50 KB e payload RSC de 108 KB para 28 KB.
+- three.js só carrega após a primeira interação (ou 6 s ociosos) e não carrega em aparelhos modestos (memória < 4 GB, menos de 4 núcleos ou economia de dados). `?3d` continua forçando.
+- Faixas de universos com `content-visibility: auto` (não são estilizadas/pintadas fora da tela).
+- Chuva animada com `transform` em vez de `background-position` (composta na GPU) e laço sem salto.
+- Cinza fraco `#77756e` → `#8a8880` (contraste 4,19 → 5,44).
+- Ilustrações visíveis na abertura carregam com prioridade (evita piorar o LCP).
+- Botão “Começar aventura” desabilitado até a hidratação: antes, um clique cedo demais enviava o formulário nativo e recarregava a página (achado por teste E2E intermitente).

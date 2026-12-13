@@ -39,7 +39,7 @@ export function ChapterCard({ scenarioId, scenarioTitle, chapter, title, onDone 
       role="status"
       aria-live="polite"
     >
-      <Backdrop scenarioId={scenarioId} className="opacity-80" />
+      <Backdrop scenarioId={scenarioId} className="opacity-80" priority />
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgb(10_10_11/0.7)_0%,rgb(10_10_11/0.35)_45%,rgb(10_10_11/0.85)_100%)]" />
       <motion.div
         className="relative px-6 text-center"

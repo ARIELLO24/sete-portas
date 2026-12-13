@@ -74,7 +74,7 @@ export function SummaryScreen() {
   return (
     <div className="relative isolate flex min-h-dvh flex-col" style={{ "--accent": scenario.accent } as React.CSSProperties}>
       <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[80vh] overflow-hidden">
-        <Backdrop scenarioId={scenario.id} className="opacity-60" />
+        <Backdrop scenarioId={scenario.id} className="opacity-60" priority />
         <div className="cine-fade-b absolute inset-0" />
       </div>
       <header className="mx-auto flex h-16 w-full max-w-5xl items-center justify-between px-5 sm:px-8">
