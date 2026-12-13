@@ -1,7 +1,7 @@
-# CLAUDE.md — StoryForge
+# CLAUDE.md — Sete Portas
 
 ## 1. Missão
-Atue como engenheiro full-stack, arquiteto e designer de jogos narrativos. Construa um produto web funcional para portfólio de Vibe Coding: aventuras interativas de ficção geradas por IA, com escolhas significativas, continuidade e finais variados. StoryForge é nome provisório. Interface em português brasileiro. Não trate o produto como um simples chatbot.
+Atue como engenheiro full-stack, arquiteto e designer de jogos narrativos. Construa um produto web funcional para portfólio de Vibe Coding: aventuras interativas de ficção geradas por IA, com escolhas significativas, continuidade e finais variados. O produto se chama Sete Portas. O nome provisório era StoryForge, e os identificadores internos `storyforge` (IndexedDB e localStorage) devem ser mantidos para não apagar os saves dos jogadores. Interface em português brasileiro. Não trate o produto como um simples chatbot.
 
 ## 2. Protocolo inicial obrigatório
 Antes de editar arquivos, inspecione o repositório, dependências e ferramentas disponíveis. Pergunte sobre orçamento de API, provedor de IA, hospedagem, autenticação e identidade visual. Apresente arquitetura, escopo MVP, custos estimados e plano por etapas. Aguarde aprovação. Não instale ferramentas externas nem faça deploy sem autorização. Não invente MCPs, skills ou capacidades disponíveis.
