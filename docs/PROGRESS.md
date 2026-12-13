@@ -12,12 +12,13 @@ _Última atualização: 2026-12-12_
 | 3 — Interface de jogo, diário e saves | ✅ concluída |
 | 4 — IA real | 🟡 parcial: contrato, validação, testes de falha do provedor, renderização de prompt e JSON Schema prontos. **Sem adaptador de provedor** (orçamento zero; aguarda decisão) |
 | 5 — Testes, acessibilidade, responsividade, documentação | ✅ concluída, exceto Lighthouse (não medido) |
-| 6 — Deploy | ✅ Vercel (produção), autorizado em 2026-12-12: https://storyforge-livid-zeta.vercel.app |
+| 6 — Deploy | ✅ Vercel (produção), autorizado em 2026-12-12: https://sete-portas.vercel.app |
 
 ## Atualização — nome e repositório (2026-12-12)
 
 - Produto renomeado para **Sete Portas** (D18) e publicado na Vercel.
 - Repositório público: https://github.com/ARIELLO24/sete-portas (branch `main`). Commits com o e-mail privado do GitHub (noreply), a pedido do responsável.
+- Endereço oficial: https://sete-portas.vercel.app (projeto Vercel renomeado para `sete-portas`). O endereço antigo `storyforge-livid-zeta.vercel.app` continua respondendo.
 - Deploys continuam manuais (`npx vercel deploy --prod`); integração automática com o GitHub não foi ativada.
 
 ## Atualização — ação livre guiada e 3D (2026-12-12)
@@ -32,7 +33,7 @@ _Última atualização: 2026-12-12_
 - Novos universos: `src/scenarios/clara.ts` e `src/scenarios/lumens.ts` (5 finais cada). Total: 5 universos, 23 finais.
 - Novo design: `src/components/atmosphere/backdrop.tsx`, `src/features/home/hero-backdrops.tsx`, `src/features/game/components/chapter-card.tsx`; páginas de início, novo jogo, jogo e resumo redesenhadas.
 - Verificações após a mudança: lint ✅, typecheck ✅, `npm test` ✅ 96 testes, build ✅, Playwright ✅ 22 passaram / 2 pulados por projeto. Capturas refeitas em `docs/screenshots` (inclui hero, cartela de capítulo e os novos universos), sem erros de console.
-- Publicado em produção (autorizado em 2026-12-12): https://storyforge-livid-zeta.vercel.app — rotas dos novos universos respondem 200 e o fluxo completo roda sem erros de console.
+- Publicado em produção (autorizado em 2026-12-12): https://sete-portas.vercel.app — rotas dos novos universos respondem 200 e o fluxo completo roda sem erros de console.
 
 ## Verificações executadas (2026-12-12, Windows 11, Node 22.17.1)
 
@@ -67,7 +68,7 @@ _Última atualização: 2026-12-12_
 1. **Decidir o provedor de IA e o orçamento** para a Fase 4: adaptador server-side, Route Handler de turno, estado no servidor ou assinado (D3), rate limit.
 2. Medir Lighthouse (acessibilidade e desempenho) e registrar as condições.
 3. Revisar a seção “Uso de IA e autoria” do README com a contribuição real do autor.
-4. Deploy feito (Vercel, projeto `storyforge`). Novos deploys: `npx vercel deploy --prod`. Fluxo completo verificado em produção com o script de capturas, sem erros de console.
+4. Deploy feito (Vercel, projeto `sete-portas`). Novos deploys: `npx vercel deploy --prod`. Fluxo completo verificado em produção com o script de capturas, sem erros de console.
 5. Expansão (pós-validação): cenário personalizado, editor de cenários, contas e saves na nuvem.
 
 ## Arquivos relevantes

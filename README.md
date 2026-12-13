@@ -2,6 +2,8 @@
 
 Aventuras interativas de ficção com escolhas que importam, memória do mundo e finais diferentes. Projeto de portfólio de *vibe coding*: o código foi escrito com assistência de IA (Claude Code) a partir de um harness de requisitos fornecido pelo autor, com revisão e testes automatizados descritos abaixo.
 
+**Jogue agora:** https://sete-portas.vercel.app
+
 > **Estado atual:** MVP em **modo demonstrativo**. O narrador combina trechos escritos à mão com regras determinísticas. **Não há IA generativa em execução**: nenhuma chave de API, nenhum custo, nenhum servidor de IA. A integração com IA real está planejada (Fase 4) e usará o mesmo contrato validado.
 
 ![Página inicial](docs/screenshots/hero-desktop.png)
