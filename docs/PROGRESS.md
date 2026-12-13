@@ -19,6 +19,7 @@ _Última atualização: 2026-12-12_
 - Produto renomeado para **Sete Portas** (D18) e publicado na Vercel.
 - Repositório público: https://github.com/ARIELLO24/sete-portas (branch `main`). Commits com o e-mail privado do GitHub (noreply), a pedido do responsável.
 - Endereço oficial: https://sete-portas.vercel.app (projeto Vercel renomeado para `sete-portas`). O endereço antigo `storyforge-livid-zeta.vercel.app` continua respondendo.
+- Branch `main` protegida (2026-12-12): só entra por pull request, com os dois jobs do CI aprovados e branch atualizada; vale também para administradores; histórico linear; sem force push nem exclusão. Mesclar com **rebase** (o squash pode assinar o commit com o e-mail principal da conta).
 - CI no GitHub Actions (`.github/workflows/ci.yml`): lint, typecheck, testes unitários, build e E2E a cada push/PR. A Vercel publica em paralelo; o CI avisa (badge e e-mail do GitHub), mas não bloqueia o deploy.
 - Deploy automático ativado (2026-12-12): cada push na `main` do GitHub publica em produção; outras branches geram prévias. O deploy manual (`npx vercel deploy --prod`) continua possível.
 

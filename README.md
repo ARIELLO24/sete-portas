@@ -55,6 +55,8 @@ Nenhuma variável de ambiente é necessária. Veja `.env.example` para as reserv
 
 **Deploy:** o repositório está conectado à Vercel; cada push na `main` publica em https://sete-portas.vercel.app.
 
+**Fluxo de trabalho:** a branch `main` é protegida. Crie uma branch, abra um pull request e mescle (com rebase) depois que o CI passar; o merge publica o site.
+
 **Integração contínua:** a cada push e pull request, o GitHub Actions (`.github/workflows/ci.yml`) roda lint, typecheck, testes unitários, build e os testes E2E (desktop e celular).
 
 Para o E2E, instale o navegador uma vez com `npx playwright install chromium`.
