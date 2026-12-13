@@ -19,10 +19,10 @@ const cormorant = Cormorant_Garamond({
 });
 
 export const metadata: Metadata = {
-  title: { default: "StoryForge — aventuras interativas", template: "%s · StoryForge" },
+  title: { default: "Sete Portas — aventuras interativas", template: "%s · Sete Portas" },
   description:
     "Aventuras interativas de ficção com escolhas que importam, memória do mundo e finais diferentes. Projeto de portfólio com narrador demonstrativo.",
-  applicationName: "StoryForge",
+  applicationName: "Sete Portas",
 };
 
 export const viewport: Viewport = {

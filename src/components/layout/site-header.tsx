@@ -2,9 +2,9 @@ import Link from "next/link";
 
 export function Wordmark({ className = "" }: { className?: string }) {
   return (
-    <Link href="/" className={`group inline-flex items-baseline gap-2 ${className}`} aria-label="StoryForge, página inicial">
+    <Link href="/" className={`group inline-flex items-baseline gap-2 ${className}`} aria-label="Sete Portas, página inicial">
       <span aria-hidden className="h-2 w-2 translate-y-[-2px] rounded-full bg-accent transition-transform duration-200 group-hover:scale-125" />
-      <span className="font-display text-2xl font-semibold tracking-tight">StoryForge</span>
+      <span className="font-display text-2xl font-semibold tracking-tight">Sete Portas</span>
     </Link>
   );
 }
@@ -42,7 +42,7 @@ export function SiteFooter() {
   return (
     <footer className="mt-auto border-t border-line/70">
       <div className="mx-auto flex max-w-6xl flex-col gap-2 px-5 py-8 text-sm text-faint sm:flex-row sm:items-center sm:justify-between sm:px-8">
-        <p>StoryForge — projeto de portfólio. Histórias e personagens originais.</p>
+        <p>Sete Portas — projeto de portfólio. Histórias e personagens originais.</p>
         <p>As partidas ficam salvas apenas neste navegador.</p>
       </div>
     </footer>

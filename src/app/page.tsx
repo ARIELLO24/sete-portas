@@ -70,7 +70,7 @@ export default function Home() {
               Universos
             </h2>
             <p className="hidden max-w-xs text-right text-sm text-muted sm:block">
-              Histórias originais, cada uma com capítulos, personagens e finais próprios.
+              Cinco portas já estão abertas. Cada uma leva a uma história original, com capítulos, personagens e finais próprios.
             </p>
           </div>
           <ol className="mt-12">

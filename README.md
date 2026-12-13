@@ -1,4 +1,4 @@
-# StoryForge
+# Sete Portas
 
 Aventuras interativas de ficção com escolhas que importam, memória do mundo e finais diferentes. Projeto de portfólio de *vibe coding*: o código foi escrito com assistência de IA (Claude Code) a partir de um harness de requisitos fornecido pelo autor, com revisão e testes automatizados descritos abaixo.
 

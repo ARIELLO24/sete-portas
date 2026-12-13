@@ -66,3 +66,7 @@ Registro das decisões técnicas e de produto, com o motivo. Mais recentes no fi
 ## D17 — Objetos 3D com three.js (2026-12-12)
 **Decisão:** `three` + `@react-three/fiber`, um artefato por universo modelado só com primitivas (farol, gigante gasoso, sino, câmera, Ancestral), no hero, na tela de criação e no final. Carregado com `next/dynamic` (chunk separado de ~244 KB gzip), pausado fora da tela e sem animação automática com movimento reduzido.
 **Restrição:** não renderiza quando o navegador usa WebGL por software (SwiftShader/llvmpipe) — nos testes isso deixava a página lenta a ponto de atrasar a navegação. `?3d` força o 3D (usado nos testes e capturas).
+
+## D18 — Nome do produto: Sete Portas (2026-12-12)
+**Decisão:** o nome provisório “StoryForge” foi substituído por “Sete Portas”, escolhido pelo responsável entre as sugestões. A home apresenta os universos como “portas” (cinco abertas).
+**Mantido de propósito:** identificadores internos `storyforge` (banco IndexedDB) e `storyforge:v1:finais` (localStorage). Trocá-los apagaria, na prática, as partidas e finais já salvos pelos jogadores; não aparecem para o visitante. O projeto e o endereço na Vercel também ainda usam o nome antigo.

@@ -96,7 +96,7 @@ Além disso: capítulo só avança de 1 em 1; final só é aceito com `turn ≥ 
 
 ## Persistência
 
-- `IndexedDbSaveRepository`: banco `storyforge`, store `saves`, chave `sessionId`. Gravação com verificação de revisão dentro da mesma transação.
+- `IndexedDbSaveRepository`: banco `storyforge` (nome interno mantido do nome provisório para não perder saves), store `saves`, chave `sessionId`. Gravação com verificação de revisão dentro da mesma transação.
 - `MemorySaveRepository`: fallback quando o IndexedDB não existe (a UI avisa) e base dos testes.
 - `migrateSave`: valida com Zod, aplica migrações `N → N+1` registradas em `MIGRATIONS`, rejeita versão futura ou dados corrompidos (o save é ignorado, nunca quebra a tela).
 - Finais descobertos ficam em `localStorage` (`storyforge:v1:finais`), separados das partidas.
