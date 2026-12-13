@@ -14,6 +14,12 @@ _Última atualização: 2026-12-12_
 | 5 — Testes, acessibilidade, responsividade, documentação | ✅ concluída, exceto Lighthouse (não medido) |
 | 6 — Deploy | ✅ Vercel (produção), autorizado em 2026-12-12: https://storyforge-livid-zeta.vercel.app |
 
+## Atualização — nome e repositório (2026-12-12)
+
+- Produto renomeado para **Sete Portas** (D18) e publicado na Vercel.
+- Repositório público: https://github.com/ARIELLO24/sete-portas (branch `main`). Commits com o e-mail privado do GitHub (noreply), a pedido do responsável.
+- Deploys continuam manuais (`npx vercel deploy --prod`); integração automática com o GitHub não foi ativada.
+
 ## Atualização — ação livre guiada e 3D (2026-12-12)
 
 - Ação livre: `actionHints` no contrato (D16), painel com verbos, ideias e ajuda em `turn-controls.tsx`. Save v2 com migração.
