@@ -51,6 +51,8 @@ Nenhuma variável de ambiente é necessária. Veja `.env.example` para as reserv
 | `npm run check` | lint + typecheck + testes + build |
 | `node scripts/capture-screens.mjs` | gera capturas reais em `docs/screenshots` (servidor rodando na porta 3100) |
 
+**Deploy:** o repositório está conectado à Vercel; cada push na `main` publica em https://sete-portas.vercel.app.
+
 Para o E2E, instale o navegador uma vez com `npx playwright install chromium`.
 
 **Problema conhecido do npm no Windows:** se o Vitest acusar `Cannot find native binding` (rolldown), apague `node_modules` e rode `npm ci` de novo (bug do npm com dependências opcionais, npm/cli#4828).
