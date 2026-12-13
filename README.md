@@ -92,7 +92,7 @@ Cada universo é um arquivo em `src/scenarios/`. Locais, personagens, objetos, p
 - O 3D só aparece com aceleração de GPU; em máquinas sem GPU (ou navegadores de teste) fica apenas a ilustração 2D. Para forçar, use `?3d` na URL.
 - Há uma latência simulada de ~0,3 s por turno para o estado “O narrador está escrevendo…” ser perceptível.
 - Sem contas, nuvem ou compartilhamento (fora do escopo do MVP).
-- Lighthouse não foi medido nesta versão.
+- Lighthouse em produção (2026-12-12): desempenho 86–89 no desktop e 76–77 no celular simulado; acessibilidade, boas práticas e SEO 100. Detalhes e condições em [`docs/LIGHTHOUSE.md`](docs/LIGHTHOUSE.md).
 
 ## Uso de IA e autoria
 

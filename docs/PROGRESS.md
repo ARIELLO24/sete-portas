@@ -11,8 +11,13 @@ _Última atualização: 2026-12-12_
 | 2 — Motor determinístico, escolhas, estado e finais | ✅ concluída |
 | 3 — Interface de jogo, diário e saves | ✅ concluída |
 | 4 — IA real | 🟡 parcial: contrato, validação, testes de falha do provedor, renderização de prompt e JSON Schema prontos. **Sem adaptador de provedor** (orçamento zero; aguarda decisão) |
-| 5 — Testes, acessibilidade, responsividade, documentação | ✅ concluída, exceto Lighthouse (não medido) |
+| 5 — Testes, acessibilidade, responsividade, documentação | ✅ concluída (Lighthouse medido: ver LIGHTHOUSE.md) |
 | 6 — Deploy | ✅ Vercel (produção), autorizado em 2026-12-12: https://sete-portas.vercel.app |
+
+## Atualização — Lighthouse (2026-12-12)
+
+- Medição inicial e pós-otimização em produção: ver [LIGHTHOUSE.md](LIGHTHOUSE.md). Desempenho 63–69 → 76–89; acessibilidade 96 → 100 em todas as páginas medidas.
+- Otimizações (PR #2, D19): atmosferas como SVG estáticos, 3D sob demanda, content-visibility, contraste, correção do envio antes da hidratação.
 
 ## Atualização — nome e repositório (2026-12-12)
 
