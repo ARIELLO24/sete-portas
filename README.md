@@ -96,7 +96,7 @@ Cada universo é um arquivo em `src/scenarios/`. Locais, personagens, objetos, p
 
 ## Uso de IA e autoria
 
-- **Requisitos e direção:** harness fornecido pelo autor (`CLAUDE.md`). *Revise esta seção para descrever com precisão a sua contribuição.*
+- **Requisitos e direção:** o autor escreveu o harness de requisitos (`CLAUDE.md`), que define a missão, a experiência do jogador, a arquitetura, o contrato da IA, o roadmap e os critérios de aceite, e dirigiu o projeto. Ele não escreveu o código linha a linha.
 - **Implementação:** gerada com Claude Code seguindo o harness, em etapas, com checagens de lint, tipos, testes e build a cada etapa.
 - **Histórias:** os cinco universos, personagens e textos são originais, escritos durante o desenvolvimento assistido por IA.
-- **Verificação:** 103 testes unitários/integração e 28 E2E (desktop e celular) — ver `docs/PROGRESS.md` para o que foi executado e quando. Não há métricas de uso: o projeto não foi publicado.
+- **Verificação:** 103 testes unitários/integração e 28 E2E (desktop e celular) — ver `docs/PROGRESS.md` para o que foi executado e quando. O site está publicado em https://sete-portas.vercel.app, mas não há métricas de uso: ele não coleta analytics.
