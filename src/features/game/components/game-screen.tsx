@@ -115,6 +115,7 @@ export function GameScreen() {
           ) : (
             <TurnControls
               choices={state.pendingChoices}
+              hints={state.actionHints}
               thinking={thinking}
               error={game.error}
               onPlay={game.play}

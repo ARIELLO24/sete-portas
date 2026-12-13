@@ -1,12 +1,15 @@
 "use client";
 
-import { useEffect, useId, useState, type FormEvent } from "react";
+import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import { Button } from "@/components/ui/button";
 import { LIMITS, PlayerActionSchema, type Choice, type PlayerAction } from "@/domain/schemas";
 import type { GameError } from "../use-game";
 
+const VERBS = ["Examinar", "Falar com", "Ir até", "Usar", "Perguntar sobre"];
+
 interface TurnControlsProps {
   choices: Choice[];
+  hints: string[];
   thinking: boolean;
   error: GameError | null;
   onPlay: (action: PlayerAction) => Promise<boolean>;
@@ -14,11 +17,26 @@ interface TurnControlsProps {
   onDismissError: () => void;
 }
 
-export function TurnControls({ choices, thinking, error, onPlay, onRetry, onDismissError }: TurnControlsProps) {
+export function TurnControls({ choices, hints, thinking, error, onPlay, onRetry, onDismissError }: TurnControlsProps) {
   const inputId = useId();
   const hintId = useId();
   const [text, setText] = useState("");
   const [inputError, setInputError] = useState<string | null>(null);
+  const [showHelp, setShowHelp] = useState(false);
+  const helpId = useId();
+  const inputRef = useRef<HTMLInputElement>(null);
+
+  /** Preenche o campo (sem enviar) e coloca o cursor no fim, para o jogador ajustar. */
+  function fill(value: string) {
+    setText(value);
+    setInputError(null);
+    requestAnimationFrame(() => {
+      const input = inputRef.current;
+      if (!input) return;
+      input.focus();
+      input.setSelectionRange(value.length, value.length);
+    });
+  }
 
   // Atalhos 1–4 para as escolhas, fora de campos de texto.
   useEffect(() => {
@@ -85,36 +103,100 @@ export function TurnControls({ choices, thinking, error, onPlay, onRetry, onDism
         ))}
       </ol>
 
-      <form onSubmit={onSubmit} className="mt-6" noValidate>
-        <label htmlFor={inputId} className="sr-only">
-          Descreva a sua própria ação
-        </label>
-        <div className="flex gap-2">
-          <input
-            id={inputId}
-            value={text}
-            onChange={(e) => setText(e.target.value)}
-            maxLength={LIMITS.freeTextMax}
-            disabled={thinking}
-            autoComplete="off"
-            placeholder="Ou descreva a sua própria ação…"
-            aria-describedby={hintId}
-            aria-invalid={inputError ? true : undefined}
-            className="h-12 min-w-0 flex-1 rounded-md border border-line-strong bg-bg px-4 text-base placeholder:text-faint focus:border-accent focus:outline-none disabled:opacity-60"
-          />
-          <Button type="submit" size="lg" variant="secondary" disabled={thinking || text.trim().length === 0}>
-            Agir
-          </Button>
+      <div className="mt-8 rounded-lg border border-line bg-surface/50 p-4 sm:p-5">
+        <div className="flex items-center justify-between gap-4">
+          <h3 className="font-mono text-xs uppercase tracking-[0.16em] text-faint">Ou faça do seu jeito</h3>
+          <button
+            type="button"
+            onClick={() => setShowHelp((v) => !v)}
+            aria-expanded={showHelp}
+            aria-controls={helpId}
+            className="rounded text-xs text-muted underline decoration-line-strong underline-offset-4 transition-colors hover:text-text"
+          >
+            Como funciona?
+          </button>
         </div>
-        <p id={hintId} className="mt-2 flex justify-between gap-4 text-xs text-faint">
-          <span className={inputError ? "text-danger" : undefined}>
-            {inputError ?? "Ex.: “examinar a porta”, “perguntar sobre o farol”. Atalhos: teclas 1 a 3."}
-          </span>
-          <span aria-hidden>
-            {text.length}/{LIMITS.freeTextMax}
-          </span>
-        </p>
-      </form>
+        {showHelp && (
+          <div id={helpId} className="mt-3 space-y-2 border-l-2 border-accent/60 pl-3 text-sm leading-relaxed text-muted">
+            <p>
+              Escreva <strong className="font-medium text-text">um verbo + algo da cena</strong>: “examinar o relógio”,
+              “falar com Teo”, “ir até a praça”, “usar a chave”.
+            </p>
+            <p>
+              No modo demonstrativo, o narrador reconhece as pessoas, lugares e objetos que existem na cena. Ações sem relação
+              com ela recebem uma resposta, mas não mudam nada. As ideias abaixo sempre funcionam — e algumas não aparecem
+              entre as escolhas numeradas.
+            </p>
+          </div>
+        )}
+
+        <div className="mt-4 flex flex-wrap gap-2" role="group" aria-label="Começar com um verbo">
+          {VERBS.map((verb) => (
+            <button
+              key={verb}
+              type="button"
+              disabled={thinking}
+              onClick={() => fill(`${verb} `)}
+              className="rounded-full border border-line-strong px-3 py-1 text-xs text-muted transition-colors hover:border-accent hover:text-accent disabled:opacity-50"
+            >
+              {verb}…
+            </button>
+          ))}
+        </div>
+
+        <form onSubmit={onSubmit} className="mt-3" noValidate>
+          <label htmlFor={inputId} className="sr-only">
+            Descreva a sua própria ação
+          </label>
+          <div className="flex gap-2">
+            <input
+              ref={inputRef}
+              id={inputId}
+              value={text}
+              onChange={(e) => setText(e.target.value)}
+              maxLength={LIMITS.freeTextMax}
+              disabled={thinking}
+              autoComplete="off"
+              placeholder={hints[0] ? `Ex.: ${hints[0]}` : "Descreva a sua própria ação…"}
+              aria-describedby={hintId}
+              aria-invalid={inputError ? true : undefined}
+              className="h-12 min-w-0 flex-1 rounded-md border border-line-strong bg-bg px-4 text-base placeholder:text-faint focus:border-accent focus:outline-none disabled:opacity-60"
+            />
+            <Button type="submit" size="lg" variant="secondary" disabled={thinking || text.trim().length === 0}>
+              Agir
+            </Button>
+          </div>
+          <p id={hintId} className="mt-2 flex justify-between gap-4 text-xs text-faint">
+            <span className={inputError ? "text-danger" : undefined}>
+              {inputError ?? "Enter para enviar. Atalhos: teclas 1 a 3 para as escolhas."}
+            </span>
+            <span aria-hidden>
+              {text.length}/{LIMITS.freeTextMax}
+            </span>
+          </p>
+        </form>
+
+        {hints.length > 0 && (
+          <div className="mt-4">
+            <p className="text-xs text-faint">Ideias nesta cena</p>
+            <ul className="mt-2 flex flex-wrap gap-2">
+              {hints.map((hint) => (
+                <li key={hint} className="min-w-0 max-w-full">
+                  <button
+                    type="button"
+                    disabled={thinking}
+                    onClick={() => fill(hint)}
+                    className="max-w-full truncate rounded-md border border-dashed border-line-strong px-3 py-1.5 text-left text-sm text-muted transition-colors hover:border-accent hover:text-text disabled:opacity-50"
+                  >
+                    <span className="sr-only">Escrever: </span>
+                    {hint}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+      </div>
 
       <div className="mt-6 h-6" aria-live="polite">
         {thinking && (

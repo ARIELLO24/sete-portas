@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { SaveConflictError } from "@/domain/ports";
 import { IndexedDbSaveRepository } from "@/lib/storage/indexeddb-repository";
 import { MemorySaveRepository } from "@/lib/storage/memory-repository";
-import { migrateSave } from "@/lib/storage/migrations";
+import { MIGRATIONS, migrateSave } from "@/lib/storage/migrations";
 import { nevoeiro } from "@/scenarios/nevoeiro";
 import { startPure } from "./helpers";
 
@@ -34,6 +34,7 @@ describe("migração de saves", () => {
     delete legacy.inventory;
     delete legacy.schemaVersion;
     const result = migrateSave(legacy, {
+      ...MIGRATIONS,
       0: (raw) => {
         const { items, ...others } = raw as { items: string[] };
         return { ...others, inventory: items };
@@ -43,6 +44,19 @@ describe("migração de saves", () => {
     if (result.ok) {
       expect(result.migrated).toBe(true);
       expect(result.state.inventory).toEqual(inventory);
+    }
+  });
+
+  it("migra um save real da versão 1 (sem sugestões de ação) para a atual", () => {
+    const state = startPure(nevoeiro);
+    const v1: Record<string, unknown> = { ...JSON.parse(JSON.stringify(state)), schemaVersion: 1 };
+    delete v1.actionHints;
+    const result = migrateSave(v1);
+    expect(result.ok).toBe(true);
+    if (result.ok) {
+      expect(result.migrated).toBe(true);
+      expect(result.state.actionHints).toEqual([]);
+      expect(result.state.discoveredClues).toEqual(state.discoveredClues);
     }
   });
 

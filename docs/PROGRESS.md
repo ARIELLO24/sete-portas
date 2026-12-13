@@ -14,6 +14,13 @@ _Última atualização: 2026-12-12_
 | 5 — Testes, acessibilidade, responsividade, documentação | ✅ concluída, exceto Lighthouse (não medido) |
 | 6 — Deploy | ✅ Vercel (produção), autorizado em 2026-12-12: https://storyforge-livid-zeta.vercel.app |
 
+## Atualização — ação livre guiada e 3D (2026-12-12)
+
+- Ação livre: `actionHints` no contrato (D16), painel com verbos, ideias e ajuda em `turn-controls.tsx`. Save v2 com migração.
+- 3D: `src/components/three/` (modelos, canvas, wrapper com detecção de GPU), `src/features/home/hero-showcase.tsx` (D17).
+- Verificações: lint ✅, typecheck ✅, `npm test` ✅ 103 testes, build ✅, Playwright ✅ 28 passaram / 2 pulados por projeto (workers limitados a 3 por causa do WebGL em CPU).
+- **Produção ainda está na versão anterior**: novo deploy aguarda autorização.
+
 ## Atualização — conteúdo e design (2026-12-12)
 
 - Novos universos: `src/scenarios/clara.ts` e `src/scenarios/lumens.ts` (5 finais cada). Total: 5 universos, 23 finais.

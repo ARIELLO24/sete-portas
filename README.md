@@ -14,10 +14,11 @@ Aventuras interativas de ficção com escolhas que importam, memória do mundo e
 |---|---|
 | Cinco universos originais (Porto Lume, Estação Meridiana, Pedralva, Sete Dias Sem Clara, A Migração dos Lumens) | ✅ implementado |
 | Nome e ofício do personagem (o ofício muda caminhos e relações) | ✅ |
-| Narrativa por turnos, 3 escolhas sugeridas + ação livre | ✅ (ação livre interpretada por palavras-chave) |
+| Narrativa por turnos, 3 escolhas sugeridas + ação livre | ✅ ação livre interpretada por palavras-chave, com verbos prontos, ideias da cena e ajuda |
 | Inventário, confiança de personagens, pistas, objetivos, diário | ✅ |
 | Decisões irreversíveis e 4–5 finais por universo (23 no total) | ✅ todos verificados como alcançáveis |
 | Visual cinematográfico: atmosfera ilustrada (SVG/CSS) por universo, cartelas de capítulo | ✅ sem imagens externas; animações desligadas com movimento reduzido |
+| Objetos 3D interativos por universo (three.js) | ✅ modelados com primitivas; carregados sob demanda; desligados sem GPU (fica a ilustração) |
 | Save automático local (IndexedDB) versionado, retomar e apagar | ✅ |
 | Resumo da jornada, marcos e finais descobertos | ✅ |
 | Interface responsiva, abas no celular, teclado, movimento reduzido | ✅ |
@@ -78,6 +79,7 @@ Cada universo é um arquivo em `src/scenarios/`. Locais, personagens, objetos, p
 
 - O narrador demonstrativo entende ações livres por palavras-chave: ações sem correspondência recebem uma resposta neutra, sem efeito. Ele não improvisa como uma IA generativa.
 - Os saves ficam no navegador em que a partida foi criada; limpar os dados do site apaga as partidas.
+- O 3D só aparece com aceleração de GPU; em máquinas sem GPU (ou navegadores de teste) fica apenas a ilustração 2D. Para forçar, use `?3d` na URL.
 - Há uma latência simulada de ~0,3 s por turno para o estado “O narrador está escrevendo…” ser perceptível.
 - Sem contas, nuvem ou compartilhamento (fora do escopo do MVP).
 - Lighthouse não foi medido nesta versão.
@@ -87,4 +89,4 @@ Cada universo é um arquivo em `src/scenarios/`. Locais, personagens, objetos, p
 - **Requisitos e direção:** harness fornecido pelo autor (`CLAUDE.md`). *Revise esta seção para descrever com precisão a sua contribuição.*
 - **Implementação:** gerada com Claude Code seguindo o harness, em etapas, com checagens de lint, tipos, testes e build a cada etapa.
 - **Histórias:** os cinco universos, personagens e textos são originais, escritos durante o desenvolvimento assistido por IA.
-- **Verificação:** 96 testes unitários/integração e 22 E2E (desktop e celular) — ver `docs/PROGRESS.md` para o que foi executado e quando. Não há métricas de uso: o projeto não foi publicado.
+- **Verificação:** 103 testes unitários/integração e 28 E2E (desktop e celular) — ver `docs/PROGRESS.md` para o que foi executado e quando. Não há métricas de uso: o projeto não foi publicado.

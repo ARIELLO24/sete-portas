@@ -13,6 +13,7 @@ export const LIMITS = {
   maxChoices: 4,
   maxEvents: 8,
   maxMemoryFacts: 5,
+  maxActionHints: 4,
   memoryFact: 200,
   freeTextMin: 2,
   freeTextMax: 280,
@@ -26,7 +27,7 @@ export const LIMITS = {
   relationshipDelta: 2,
 } as const;
 
-export const SCHEMA_VERSION = 1 as const;
+export const SCHEMA_VERSION = 2 as const;
 
 export const IdSchema = z
   .string()
@@ -103,6 +104,8 @@ export const NarrativeResponseSchema = z
       .array(z.string().trim().min(1).max(LIMITS.memoryFact))
       .max(LIMITS.maxMemoryFacts),
     chapterHint: z.number().int().min(1).max(12).optional(),
+    /** Sugestões de ação livre para a cena (ensinam o jogador a escrever). */
+    actionHints: z.array(z.string().trim().min(2).max(LIMITS.choiceLabel)).max(LIMITS.maxActionHints).optional(),
     endingProposal: z.object({ endingId: IdSchema }).optional(),
   })
   .superRefine((value, ctx) => {
@@ -187,6 +190,7 @@ export const GameStateSchema = z.object({
   flags: z.array(IdSchema),
   objectives: z.record(IdSchema, ObjectiveStatusSchema),
   pendingChoices: z.array(ChoiceSchema).max(LIMITS.maxChoices),
+  actionHints: z.array(z.string().max(LIMITS.choiceLabel)).max(LIMITS.maxActionHints),
   journal: z.array(JournalEntrySchema).max(LIMITS.journalKept),
   history: z.array(TurnRecordSchema).max(LIMITS.historyKept),
   memory: z.object({

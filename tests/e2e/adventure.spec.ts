@@ -48,6 +48,7 @@ async function choose(page: Page, id: string) {
 }
 
 test("aventura completa: escolhas, ação livre, salvar, recarregar e concluir", async ({ page }) => {
+  test.setTimeout(120_000);
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(e.message));
   page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
@@ -55,7 +56,7 @@ test("aventura completa: escolhas, ação livre, salvar, recarregar e concluir",
   await startAdventure(page);
 
   // Ação livre que não corresponde a nada: resposta neutra, sem quebrar o caminho.
-  await page.getByPlaceholder("Ou descreva a sua própria ação…").fill("assobiar uma canção antiga");
+  await page.getByLabel("Descreva a sua própria ação").fill("assobiar uma canção antiga");
   await page.getByRole("button", { name: "Agir" }).click();
   await expect(page.getByText("assobiar uma canção antiga").last()).toBeVisible();
   await expect(page.getByText("O narrador está escrevendo…")).toHaveCount(0);
@@ -72,7 +73,7 @@ test("aventura completa: escolhas, ação livre, salvar, recarregar e concluir",
   for (const id of PATH_TO_RECUA.slice(7)) await choose(page, id);
 
   await expect(page.getByRole("heading", { name: "A névoa recua, o segredo fica" })).toBeVisible();
-  await expect(page.getByPlaceholder("Ou descreva a sua própria ação…")).toHaveCount(0);
+  await expect(page.getByLabel("Descreva a sua própria ação")).toHaveCount(0);
 
   await page.getByRole("link", { name: "Ver resumo da jornada" }).click();
   await expect(page.getByRole("heading", { level: 1, name: "A névoa recua, o segredo fica" })).toBeVisible();
@@ -89,7 +90,7 @@ test("aventura completa: escolhas, ação livre, salvar, recarregar e concluir",
 test("ação livre equivalente a uma escolha aplica a mesma consequência", async ({ page }) => {
   await startAdventure(page);
   await choose(page, "cais_praca");
-  await page.getByPlaceholder("Ou descreva a sua própria ação…").fill("Examino os ponteiros do relógio");
+  await page.getByLabel("Descreva a sua própria ação").fill("Examino os ponteiros do relógio");
   await page.keyboard.press("Enter");
   await expect(page.getByRole("heading", { level: 2, name: "4h12" })).toBeVisible();
 });
@@ -178,3 +179,41 @@ for (const [title, firstScene] of [
     await expect(page.locator("header").getByText(/Turno 1/)).toBeAttached();
   });
 }
+
+test("ação livre: ideias da cena preenchem o campo e funcionam", async ({ page }) => {
+  await startAdventure(page);
+  const ideas = page.getByRole("button", { name: /^Escrever: / });
+  await expect(ideas.first()).toBeVisible();
+  const idea = (await ideas.first().textContent())!.replace("Escrever: ", "").trim();
+  await ideas.first().click();
+  const input = page.getByLabel("Descreva a sua própria ação");
+  await expect(input).toHaveValue(idea);
+  await expect(input).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(page.locator("header").getByText(/Turno 1/)).toBeAttached();
+  await expect(input).toHaveValue("");
+  await waitChapterCard(page);
+
+  await page.getByRole("button", { name: "Como funciona?" }).click();
+  await expect(page.getByText("um verbo + algo da cena")).toBeVisible();
+  await page.getByRole("button", { name: "Falar com…" }).click();
+  await expect(input).toHaveValue("Falar com ");
+});
+
+test("sem GPU, a página não renderiza 3D (fica a ilustração)", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.getByRole("img", { name: /farol de Porto Lume/ })).toBeAttached();
+  await page.waitForTimeout(1500);
+  await expect(page.locator("canvas")).toHaveCount(0);
+});
+
+test("artefato 3D carrega na página inicial sem erros", async ({ page }) => {
+  const errors: string[] = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
+  await page.goto("/?3d");
+  await expect(page.locator("canvas").first()).toBeVisible({ timeout: 15_000 });
+  await page.getByRole("button", { name: "Mostrar O Sino de Pedralva" }).click();
+  await expect(page.getByRole("img", { name: /sino de Pedralva/ })).toBeAttached();
+  expect(errors).toEqual([]);
+});

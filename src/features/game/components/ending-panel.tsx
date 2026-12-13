@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { motion, useReducedMotion } from "motion/react";
+import { ARTIFACT_LABEL, Artifact } from "@/components/three/artifact";
 import { buttonClasses } from "@/components/ui/button";
 import type { ScenarioDefinition } from "@/domain/scenario";
 import type { GameState } from "@/domain/schemas";
@@ -19,6 +20,12 @@ export function EndingPanel({ state, scenario }: { state: GameState; scenario: S
       aria-labelledby="titulo-final"
       className="mt-14 border-t border-accent/60 pt-10"
     >
+      <Artifact
+        scenarioId={scenario.id}
+        accent={scenario.accent}
+        label={ARTIFACT_LABEL[scenario.id] ?? scenario.title}
+        className="-mt-4 mb-6 h-56 w-full"
+      />
       <p className="font-mono text-xs uppercase tracking-[0.18em] text-accent">{ENDING_KIND_LABEL[ending.kind]}</p>
       <h2 id="titulo-final" className="mt-3 font-display text-5xl font-medium leading-none tracking-tight sm:text-6xl">
         {ending.title}

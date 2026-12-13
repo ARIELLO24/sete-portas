@@ -45,7 +45,7 @@ for (const vp of viewports) {
   };
   await choose(/Falar com o barqueiro/);
   await choose(/Subir a ladeira/);
-  await page.getByPlaceholder("Ou descreva a sua própria ação…").fill("examinar os ponteiros do relógio");
+  await page.getByLabel("Descreva a sua própria ação").fill("examinar os ponteiros do relógio");
   await page.getByRole("button", { name: "Agir" }).click();
   await page.getByText("O narrador está escrevendo…").waitFor({ state: "detached" });
   await page.waitForTimeout(600);

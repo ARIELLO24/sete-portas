@@ -4,7 +4,7 @@ import { SiteFooter, SiteHeader } from "@/components/layout/site-header";
 import { buttonClasses } from "@/components/ui/button";
 import { ContinueLink } from "@/features/home/continue-link";
 import { EndingsProgress } from "@/features/home/endings-progress";
-import { HeroBackdrops } from "@/features/home/hero-backdrops";
+import { HeroShowcase } from "@/features/home/hero-showcase";
 import { SavedGames } from "@/features/home/saved-games";
 import { SCENARIOS } from "@/scenarios";
 
@@ -30,21 +30,19 @@ export default function Home() {
     <>
       {/* Hero em tela cheia: cinco janelas para cinco mundos */}
       <section className="film-grain relative isolate flex min-h-[100svh] flex-col overflow-hidden" aria-labelledby="hero-titulo">
-        <div className="absolute inset-0 -z-10">
-          <HeroBackdrops scenarios={SCENARIOS.map(({ id }) => ({ id }))} />
-        </div>
+        <HeroShowcase scenarios={SCENARIOS.map(({ id, title, accent }) => ({ id, title, accent }))} />
         <div className="absolute inset-x-0 bottom-0 -z-10 h-2/3 bg-gradient-to-t from-bg via-bg/70 to-transparent" />
         <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_20%_75%,rgb(10_10_11/0.8),transparent_60%)]" />
 
         <SiteHeader overlay />
 
-        <div className="mx-auto flex w-full max-w-6xl flex-1 flex-col justify-end px-5 pb-20 pt-32 sm:px-8 lg:pb-28">
+        <div className="pointer-events-none relative z-10 mx-auto flex w-full max-w-6xl flex-1 flex-col justify-end px-5 pb-16 pt-[calc(3.5rem+40svh+0.5rem)] sm:px-8 md:pb-20 md:pt-32 lg:pb-28 [&_a]:pointer-events-auto [&_button]:pointer-events-auto [&_p]:pointer-events-auto">
           <p className="font-mono text-xs uppercase tracking-[0.22em] text-white/70">
             Aventuras interativas · {SCENARIOS.length} universos · {totalEndings} finais
           </p>
           <h1
             id="hero-titulo"
-            className="mt-5 max-w-4xl font-display text-[3.4rem] font-medium leading-[0.95] tracking-tight text-balance text-white sm:text-[5.5rem] lg:text-[7rem]"
+            className="mt-5 max-w-3xl font-display text-[3.4rem] font-medium leading-[0.95] tracking-tight text-balance text-white sm:text-[5.5rem] lg:text-[7rem]"
           >
             Toda escolha deixa rastro.
           </h1>

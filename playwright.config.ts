@@ -7,6 +7,8 @@ export default defineConfig({
   timeout: 60_000,
   expect: { timeout: 10_000 },
   fullyParallel: true,
+  // WebGL em navegador headless roda na CPU; muitos workers simultâneos ficam lentos.
+  workers: 3,
   retries: 0,
   reporter: [["list"]],
   use: {

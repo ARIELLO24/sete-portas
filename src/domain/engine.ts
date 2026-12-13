@@ -61,6 +61,7 @@ export function createGame(scenario: ScenarioDefinition, input: NewGameInput): G
     flags: [],
     objectives,
     pendingChoices: [],
+    actionHints: [],
     journal: [],
     history: [],
     memory: { summary: "", facts: [] },
@@ -386,6 +387,9 @@ export function applyTurn(
   next.pendingChoices = next.ending
     ? []
     : response.choices.map((c) => ({ id: c.id, label: cleanText(c.label) }));
+  next.actionHints = next.ending
+    ? []
+    : [...new Set((response.actionHints ?? []).map((h) => cleanText(h)).filter(Boolean))].slice(0, LIMITS.maxActionHints);
 
   // Diário
   const journal: JournalEntry[] = events.journal.map((entry, index) => ({

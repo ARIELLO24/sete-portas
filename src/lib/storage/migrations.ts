@@ -4,11 +4,13 @@ import { GameStateSchema, SCHEMA_VERSION, type GameState } from "@/domain/schema
 export type Migration = (raw: Record<string, unknown>) => Record<string, unknown>;
 
 /**
- * Registro de migrações por versão de origem. Vazio enquanto só existe a
- * versão 1; quando o formato mudar, adicione aqui `1: (raw) => ({...})` e
- * incremente SCHEMA_VERSION.
+ * Registro de migrações por versão de origem (N → N+1). Ao mudar o formato
+ * do GameState, incremente SCHEMA_VERSION e adicione a migração aqui.
  */
-export const MIGRATIONS: Readonly<Record<number, Migration>> = {};
+export const MIGRATIONS: Readonly<Record<number, Migration>> = {
+  /** v1 → v2: sugestões de ação livre passam a ser guardadas no estado. */
+  1: (raw) => ({ ...raw, actionHints: [] }),
+};
 
 export type MigrationResult =
   | { ok: true; state: GameState; migrated: boolean }

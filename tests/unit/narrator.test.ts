@@ -3,6 +3,7 @@ import { buildNarrativeContext, NARRATOR_INSTRUCTIONS, variableContextSize } fro
 import { NarrativeResponseSchema } from "@/domain/schemas";
 import { detectIntent, matchStorylet } from "@/narrative/mock/intent";
 import { availableStorylets, narrate } from "@/narrative/mock/mock-provider";
+import { SCENARIOS } from "@/scenarios";
 import { nevoeiro } from "@/scenarios/nevoeiro";
 import { playPath, pureTurn, startPure } from "./helpers";
 
@@ -55,6 +56,32 @@ describe("interpretação de ações livres", () => {
     const state = startPure(nevoeiro);
     const context = buildNarrativeContext(state, nevoeiro, { type: "free", text: "falar com alguém" });
     expect(narrate(nevoeiro, context)).toEqual(narrate(nevoeiro, structuredClone(context)));
+  });
+});
+
+describe("sugestões de ação livre", () => {
+  it.each(SCENARIOS.map((s) => [s.id, s] as const))(
+    "%s: toda sugestão exibida é entendida pelo interpretador",
+    (_id, scenario) => {
+      let state = startPure(scenario);
+      for (let turn = 0; turn < 30 && !state.ending; turn++) {
+        expect(state.actionHints.length).toBeGreaterThanOrEqual(2);
+        const available = availableStorylets(scenario, state).filter((s) => s.allowFreeText !== false);
+        for (const hint of state.actionHints) {
+          const source = available.find((s) => s.label.toLowerCase() === hint.toLowerCase());
+          if (!source) continue; // sugestão genérica (observar)
+          expect(matchStorylet(hint, available)?.id).toBe(source.id);
+        }
+        const nonEnding = state.pendingChoices.filter((c) => !scenario.storylets.find((s) => s.id === c.id)?.ending);
+        state = pureTurn(state, scenario, { type: "choice", choiceId: (nonEnding[turn % nonEnding.length] ?? state.pendingChoices[0]).id });
+      }
+    },
+  );
+
+  it("sugestões não repetem as escolhas já exibidas", () => {
+    const state = startPure(nevoeiro);
+    const labels = state.pendingChoices.map((c) => c.label.toLowerCase());
+    for (const hint of state.actionHints) expect(labels).not.toContain(hint.toLowerCase());
   });
 });
 

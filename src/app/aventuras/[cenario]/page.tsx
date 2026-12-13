@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Backdrop } from "@/components/atmosphere/backdrop";
 import { Wordmark } from "@/components/layout/site-header";
+import { ARTIFACT_LABEL, Artifact } from "@/components/three/artifact";
 import { NewGameForm } from "@/features/new-game/new-game-form";
 import { getScenario, SCENARIOS } from "@/scenarios";
 
@@ -41,7 +42,13 @@ export default async function NewAdventurePage({ params }: PageProps<"/aventuras
             {scenario.title}
           </h1>
           <p className="mt-6 text-lg leading-relaxed text-text/80 text-pretty">{scenario.summary}</p>
-          <ol className="mt-10 space-y-3 border-t border-line pt-6" aria-label="Capítulos">
+          <Artifact
+            scenarioId={scenario.id}
+            accent={scenario.accent}
+            label={ARTIFACT_LABEL[scenario.id] ?? scenario.title}
+            className="mt-6 h-64 w-full sm:h-72"
+          />
+          <ol className="mt-4 space-y-3 border-t border-line pt-6" aria-label="Capítulos">
             {scenario.chapters.map((chapter) => (
               <li key={chapter.number} className="flex gap-4 text-sm">
                 <span className="w-16 shrink-0 font-mono text-faint">Cap. {chapter.number}</span>

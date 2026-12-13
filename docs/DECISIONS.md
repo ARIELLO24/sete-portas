@@ -57,3 +57,12 @@ Registro das decisões técnicas e de produto, com o motivo. Mais recentes no fi
 ## D15 — Direção visual cinematográfica (2026-12-12)
 **Decisão:** cada universo ganha uma atmosfera ilustrada só com SVG e CSS (farol com facho, gigante gasoso, montanhas com brasas, cidade sob chuva, vale com luzes flutuantes). Hero em tela cheia alternando os universos, universos em faixas largas, cartela de capítulo ao começar e ao mudar de capítulo, transição com desfoque entre cenas. Títulos em Cormorant Garamond; narrativa continua em Literata.
 **Motivo:** escolha do responsável entre três direções. SVG/CSS mantém a regra de não depender de imagens externas e permite pausar tudo com `prefers-reduced-motion` (cartela fica estática e mais curta; hero não alterna).
+
+## D16 — Ação livre guiada (2026-12-12)
+**Decisão:** o contrato do narrador ganhou `actionHints` (até 4 ideias de ação para a cena). O narrador demonstrativo sugere o que existe na cena mas não está entre as escolhas numeradas. A interface mostra verbos prontos, as ideias (que preenchem o campo sem enviar) e uma explicação “Como funciona?”.
+**Motivo:** a ação livre era a parte mais fraca sem IA; o jogador não sabia o que o interpretador entendia. Um teste garante que toda ideia exibida é entendida.
+**Consequência:** o GameState passou para a versão 2, com migração v1 → v2 (`actionHints: []`); saves antigos continuam funcionando.
+
+## D17 — Objetos 3D com three.js (2026-12-12)
+**Decisão:** `three` + `@react-three/fiber`, um artefato por universo modelado só com primitivas (farol, gigante gasoso, sino, câmera, Ancestral), no hero, na tela de criação e no final. Carregado com `next/dynamic` (chunk separado de ~244 KB gzip), pausado fora da tela e sem animação automática com movimento reduzido.
+**Restrição:** não renderiza quando o navegador usa WebGL por software (SwiftShader/llvmpipe) — nos testes isso deixava a página lenta a ponto de atrasar a navegação. `?3d` força o 3D (usado nos testes e capturas).

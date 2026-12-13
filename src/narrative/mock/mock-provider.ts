@@ -123,10 +123,12 @@ export function narrate(scenario: ScenarioDefinition, context: NarrativeContext)
     if (ending) endingProposal = { endingId: ending.id };
   }
 
+  const choices = suggestChoices(scenario, after);
   return {
     sceneTitle: title,
     narrative: text,
-    choices: suggestChoices(scenario, after),
+    choices,
+    actionHints: suggestHints(scenario, after, choices),
     proposedEvents: events,
     memoryFacts: memoryFacts.slice(0, LIMITS.maxMemoryFacts),
     ...(chapterHint ? { chapterHint } : {}),
@@ -178,6 +180,23 @@ export function suggestChoices(scenario: ScenarioDefinition, state: CanonicalSta
   if (choices.length < 3) choices.push(LOOK_CHOICE);
   if (choices.length < LIMITS.minChoices) choices.push(WAIT_CHOICE);
   return choices.slice(0, 3);
+}
+
+/**
+ * Ideias para a ação livre: o que existe na cena mas não está entre as
+ * escolhas sugeridas (cenas primeiro, depois caminhos). Sempre algo que o
+ * interpretador entende.
+ */
+export function suggestHints(scenario: ScenarioDefinition, state: CanonicalState, choices: Choice[]): string[] {
+  const shown = new Set(choices.map((c) => c.id));
+  const hidden = availableStorylets(scenario, state).filter((s) => !shown.has(s.id) && s.allowFreeText !== false);
+  const ordered = [...hidden.filter((s) => s.kind !== "move"), ...hidden.filter((s) => s.kind === "move")];
+  const hints = ordered.slice(0, 3).map((s) => s.label.charAt(0).toLowerCase() + s.label.slice(1));
+  for (const generic of ["observar os arredores com atenção", "esperar em silêncio e ouvir"]) {
+    if (hints.length >= 2) break;
+    hints.push(generic);
+  }
+  return hints.slice(0, LIMITS.maxActionHints);
 }
 
 function destinationHasNews(

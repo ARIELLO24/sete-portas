@@ -28,6 +28,9 @@ export function detectIntent(text: string): Intent {
  * (já ordenado por prioridade).
  */
 export function matchStorylet(text: string, available: Storylet[]): Storylet | undefined {
+  // Texto idêntico a um rótulo (ex.: sugestão copiada) sempre vence.
+  const exact = available.find((s) => normalize(s.label) === normalize(text));
+  if (exact) return exact;
   const tokens = tokenize(text);
   if (!tokens.length) return undefined;
   let best: { storylet: Storylet; score: number } | undefined;
